@@ -410,6 +410,118 @@ body.recipient-mode {
   }
 }
 
+/* NEW YEAR CELEBRATION EFFECTS — START ONLY AFTER OPENING THE MESSAGE */
+.celebration-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.message-overlay.show .celebration-layer {
+  opacity: 1;
+}
+
+.celebration-year {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(240, 215, 162, .16);
+  font: 900 clamp(76px, 22vw, 170px)/1 Arial, sans-serif;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  animation: yearGlow 5s ease-in-out infinite alternate;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -150px;
+  font-size: clamp(34px, 7vw, 58px);
+  opacity: .82;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.22));
+  animation: balloonRise var(--duration, 13s) linear var(--delay, 0s) infinite;
+}
+
+.balloon:nth-child(2) { left: 7%; --duration: 15s; --delay: -4s; }
+.balloon:nth-child(3) { left: 24%; --duration: 18s; --delay: -11s; font-size: 40px; }
+.balloon:nth-child(4) { right: 20%; --duration: 16s; --delay: -7s; }
+.balloon:nth-child(5) { right: 5%; --duration: 14s; --delay: -2s; font-size: 46px; }
+
+.sparkle {
+  position: absolute;
+  color: #ffe7a8;
+  font-size: 20px;
+  opacity: 0;
+  animation: sparklePulse 2.8s ease-in-out infinite;
+}
+.sparkle:nth-child(6) { left: 15%; top: 24%; animation-delay: .2s; }
+.sparkle:nth-child(7) { right: 14%; top: 18%; animation-delay: 1s; }
+.sparkle:nth-child(8) { left: 80%; top: 68%; animation-delay: 1.7s; }
+.sparkle:nth-child(9) { left: 9%; top: 73%; animation-delay: .7s; }
+
+.confetti-piece {
+  position: absolute;
+  top: -14px;
+  width: 7px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--confetti-color, #e8c878);
+  opacity: .8;
+  animation: confettiFall var(--fall, 7s) linear var(--wait, 0s) infinite;
+}
+.confetti-piece:nth-child(10) { left: 12%; --wait: -2s; --fall: 8s; }
+.confetti-piece:nth-child(11) { left: 31%; --wait: -5s; --fall: 9s; }
+.confetti-piece:nth-child(12) { left: 53%; --wait: -1s; --fall: 7s; }
+.confetti-piece:nth-child(13) { left: 72%; --wait: -4s; --fall: 8.5s; }
+.confetti-piece:nth-child(14) { left: 91%; --wait: -6s; --fall: 9.5s; }
+
+.message-panel {
+  position: relative;
+  z-index: 1;
+}
+
+/* Gentle category-specific colour moods */
+.message-overlay.category-love { --confetti-color: #f2a9bd; }
+.message-overlay.category-mum { --confetti-color: #e9a6a9; }
+.message-overlay.category-family { --confetti-color: #f0d18a; }
+.message-overlay.category-friend { --confetti-color: #9bd8d0; }
+.message-overlay.category-thanks { --confetti-color: #d8c6f0; }
+.message-overlay.category-general { --confetti-color: #e8c878; }
+
+.message-overlay.category-love .balloon,
+.message-overlay.category-mum .balloon { filter: hue-rotate(315deg) drop-shadow(0 5px 8px rgba(0,0,0,.22)); }
+.message-overlay.category-friend .balloon { filter: hue-rotate(145deg) drop-shadow(0 5px 8px rgba(0,0,0,.22)); }
+.message-overlay.category-thanks .balloon { filter: hue-rotate(35deg) drop-shadow(0 5px 8px rgba(0,0,0,.22)); }
+
+@keyframes balloonRise {
+  0% { transform: translate3d(0, 0, 0) rotate(-7deg); }
+  50% { transform: translate3d(18px, -55vh, 0) rotate(7deg); }
+  100% { transform: translate3d(-8px, -115vh, 0) rotate(-5deg); }
+}
+
+@keyframes sparklePulse {
+  0%, 100% { opacity: 0; transform: scale(.55) rotate(0deg); }
+  50% { opacity: .9; transform: scale(1.2) rotate(35deg); }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-5vh) rotate(0deg); }
+  100% { transform: translateY(115vh) rotate(650deg); }
+}
+
+@keyframes yearGlow {
+  from { opacity: .45; letter-spacing: .02em; }
+  to { opacity: .9; letter-spacing: .08em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration-layer *, .celebration-year { animation: none !important; }
+}
+
+
 </style>
 </head>
 
@@ -558,9 +670,26 @@ A new year. A fresh chapter. And a message just for you.
     ♫ Pause Music
   </button>
 
-  <!-- FULL-SCREEN MESSAGE -->
+  <!-- FULL-SCREEN MESSAGE AND CELEBRATION -->
 
   <div id="messageOverlay" class="message-overlay">
+
+    <div class="celebration-layer" aria-hidden="true">
+      <div class="celebration-year">2027</div>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="balloon">🎈</span>
+      <span class="sparkle">✦</span>
+      <span class="sparkle">✧</span>
+      <span class="sparkle">✦</span>
+      <span class="sparkle">✧</span>
+      <span class="confetti-piece"></span>
+      <span class="confetti-piece"></span>
+      <span class="confetti-piece"></span>
+      <span class="confetti-piece"></span>
+      <span class="confetti-piece"></span>
+    </div>
 
     <div class="message-panel">
 
@@ -797,7 +926,20 @@ Wishing you a beautiful 2027.`
 };
 
 /* =====================================
-   4. DEFAULT CATEGORY PHOTOS
+   4. CATEGORY-SPECIFIC MESSAGE INTRODUCTIONS
+===================================== */
+
+const categoryIntroductions = {
+  love: "A little piece of my heart, just for you.",
+  mum: "With gratitude for all that you are.",
+  family: "A little love for the people I call home.",
+  friend: "For the friend who makes life brighter.",
+  thanks: "A note of gratitude, just for you.",
+  general: "A little New Year surprise, made for you."
+};
+
+/* =====================================
+   5. DEFAULT CATEGORY PHOTOS
 ===================================== */
 
 const photos = {
@@ -810,7 +952,7 @@ const photos = {
 };
 
 /* =====================================
-   5. READ THE RECIPIENT LINK
+   6. READ THE RECIPIENT LINK
 ===================================== */
 
 const params = new URLSearchParams(window.location.search);
@@ -1148,9 +1290,14 @@ function revealMessage() {
   document.getElementById("signature").textContent =
     "With love, " + (senderName || "Patrick") + " ❤️";
 
-  // Slide the translucent message panel over the photo.
-  document.getElementById("messageOverlay")
-    .classList.add("show");
+  // Set a personal introduction and category mood before the reveal.
+  const messageOverlay = document.getElementById("messageOverlay");
+  messageOverlay.classList.add("category-" + category);
+  document.querySelector(".message-panel h2").textContent =
+    categoryIntroductions[category] || categoryIntroductions.general;
+
+  // Reveal the message and celebration effects together after the tap.
+  messageOverlay.classList.add("show");
 
   // Hide the opening button.
   document.getElementById("reveal")
