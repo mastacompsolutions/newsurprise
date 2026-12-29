@@ -1,766 +1,855 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<title>Cheers to 2027 | MastaComp Solutions</title>
-<meta name="description" content="A new year. A fresh chapter. And a message just for you.">
-<meta name="robots" content="noindex,nofollow">
+    <title>Cheers to 2027 | MasheTriva Enterprises</title>
+    <meta
+      name="description"
+      content="A new year. A fresh chapter. And a message just for you."
+    />
+    <meta name="robots" content="noindex,nofollow" />
 
-<meta property="og:title" content="Cheers to 2027 🥂">
-<meta property="og:description" content="A new year. A fresh chapter. And a message just for you.">
-<meta property="og:image" content="https://private.mastacompsolutions.co.ke/share-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://private.mastacompsolutions.co.ke/">
+    <meta property="og:title" content="Cheers to 2027 🥂" />
+    <meta
+      property="og:description"
+      content="A new year. A fresh chapter. And a message just for you."
+    />
+    <meta
+      property="og:image"
+      content="https://mash.mastacompsolutions.co.ke/share-card.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mash.mastacompsolutions.co.ke/" />
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cheers to 2027 🥂">
-<meta name="twitter:description" content="A new year. A fresh chapter. And a message just for you.">
-<meta name="twitter:image" content="https://private.mastacompsolutions.co.ke/share-card.png">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cheers to 2027 🥂" />
+    <meta
+      name="twitter:description"
+      content="A new year. A fresh chapter. And a message just for you."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mash.mastacompsolutions.co.ke/share-card.png"
+    />
 
-<style>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
 
-* {
-  box-sizing: border-box;
-}
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, #173b32, #09251f);
+        color: #fff8ee;
+        font-family: Georgia, serif;
+      }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(145deg, #173b32, #09251f);
-  color: #fff8ee;
-  font-family: Georgia, serif;
-}
+      .card {
+        width: 100%;
+        max-width: 490px;
+        padding: 30px 24px;
+        text-align: center;
+        border: 1px solid #c6a76a;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.07);
+        box-shadow: 0 15px 50px #0005;
+      }
 
-.card {
-  width: 100%;
-  max-width: 490px;
-  padding: 30px 24px;
-  text-align: center;
-  border: 1px solid #c6a76a;
-  border-radius: 22px;
-  background: rgba(255,255,255,.07);
-  box-shadow: 0 15px 50px #0005;
-}
+      .symbol {
+        font-size: 35px;
+      }
 
-.symbol {
-  font-size: 35px;
-}
+      h1 {
+        font-size: 29px;
+        margin: 13px 0;
+      }
 
-h1 {
-  font-size: 29px;
-  margin: 13px 0;
-}
+      .recipient-name {
+        color: #e6d5b7;
+        font-size: 27px;
+        margin: 18px 0;
+        font-weight: normal;
+      }
 
-.recipient-name {
-  color: #e6d5b7;
-  font-size: 27px;
-  margin: 18px 0;
-  font-weight: normal;
-}
+      .subtitle {
+        color: #e6d5b7;
+        line-height: 1.7;
+      }
 
-.subtitle {
-  color: #e6d5b7;
-  line-height: 1.7;
-}
+      input,
+      select {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        margin: 12px 0;
+        border: 1px solid #c6a76a;
+        border-radius: 10px;
+        background: #fffaf2;
+        color: #26382e;
+        font-size: 15px;
+      }
 
-input, select {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  margin: 12px 0;
-  border: 1px solid #c6a76a;
-  border-radius: 10px;
-  background: #fffaf2;
-  color: #26382e;
-  font-size: 15px;
-}
+      button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 10px;
+        border: 0;
+        border-radius: 10px;
+        background: #c6a76a;
+        color: #18352c;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+      }
 
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 10px;
-  border: 0;
-  border-radius: 10px;
-  background: #c6a76a;
-  color: #18352c;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
+      button.secondary {
+        background: #fffaf2;
+      }
 
-button.secondary {
-  background: #fffaf2;
-}
+      .hidden {
+        display: none !important;
+      }
 
-.hidden {
-  display: none !important;
-}
+      .photo {
+        display: block;
+        width: 100%;
+        max-height: 310px;
+        object-fit: cover;
+        border-radius: 16px;
+        margin: 20px 0;
+        border: 1px solid #c6a76a;
+        box-shadow: 0 8px 25px #0004;
+      }
 
-.photo {
-  display: block;
-  width: 100%;
-  max-height: 310px;
-  object-fit: cover;
-  border-radius: 16px;
-  margin: 20px 0;
-  border: 1px solid #c6a76a;
-  box-shadow: 0 8px 25px #0004;
-}
+      .message {
+        white-space: pre-line;
+        text-align: left;
+        line-height: 1.95;
+        font-size: 17px;
+        margin: 24px 2px;
+      }
 
-.message {
-  white-space: pre-line;
-  text-align: left;
-  line-height: 1.95;
-  font-size: 17px;
-  margin: 24px 2px;
-}
+      .signature {
+        color: #e6d5b7;
+        margin-top: 22px;
+        font-size: 17px;
+      }
 
-.signature {
-  color: #e6d5b7;
-  margin-top: 22px;
-  font-size: 17px;
-}
+      /* MUSIC FILE AND START-TIME FIELDS */
 
-/* MUSIC FILE AND START-TIME FIELDS */
+      .music-section {
+        margin: 18px 0 12px;
+        padding: 16px;
+        border: 1px solid rgba(198, 167, 106, 0.75);
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.16);
+        text-align: left;
+      }
 
-.music-section {
-  margin: 18px 0 12px;
-  padding: 16px;
-  border: 1px solid rgba(198, 167, 106, .75);
-  border-radius: 14px;
-  background: rgba(0, 0, 0, .16);
-  text-align: left;
-}
+      .music-heading {
+        margin: 0 0 5px;
+        color: #f0d7a2;
+        font-size: 18px;
+        text-align: left;
+      }
 
-.music-heading {
-  margin: 0 0 5px;
-  color: #f0d7a2;
-  font-size: 18px;
-  text-align: left;
-}
+      .music-help {
+        margin: 0 0 12px;
+        color: #e6d5b7;
+        font:
+          12px/1.5 Arial,
+          sans-serif;
+      }
 
-.music-help {
-  margin: 0 0 12px;
-  color: #e6d5b7;
-  font: 12px/1.5 Arial, sans-serif;
-}
+      .music-start-label {
+        display: block;
+        margin-top: 14px;
+        color: #f0d7a2;
+        font:
+          bold 12px Arial,
+          sans-serif;
+      }
 
-.music-start-label {
-  display: block;
-  margin-top: 14px;
-  color: #f0d7a2;
-  font: bold 12px Arial, sans-serif;
-}
+      .music-start-help {
+        margin: 5px 0 0;
+        color: #c9c2b4;
+        font:
+          11px/1.5 Arial,
+          sans-serif;
+      }
 
-.music-start-help {
-  margin: 5px 0 0;
-  color: #c9c2b4;
-  font: 11px/1.5 Arial, sans-serif;
-}
+      .error {
+        color: #ffd0c7;
+      }
 
-.error {
-  color: #ffd0c7;
-}
+      .result {
+        font:
+          12px Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+        margin-top: 15px;
+        line-height: 1.6;
+      }
 
-.result {
-  font: 12px Arial, sans-serif;
-  overflow-wrap: anywhere;
-  margin-top: 15px;
-  line-height: 1.6;
-}
+      .footer {
+        margin-top: 28px;
+        font:
+          11px Arial,
+          sans-serif;
+        color: #b9c5bb;
+      }
 
-.footer {
-  margin-top: 28px;
-  font: 11px Arial, sans-serif;
-  color: #b9c5bb;
-}
-
-/* =====================================
+      /* =====================================
    FULL-SCREEN RECIPIENT EXPERIENCE
 ===================================== */
 
-body.recipient-mode {
-  padding: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: block;
-  overflow: hidden;
-  background: #10251f;
-}
-
-.recipient-mode .card {
-  width: 100%;
-  max-width: none;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  text-align: center;
-}
-
-.recipient-mode #heading,
-.recipient-mode #intro,
-.recipient-mode .symbol,
-.recipient-mode .footer {
-  display: none;
-}
-
-#recipientView {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  background: #10251f;
-}
-
-.hero-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  margin: 0;
-  max-height: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(0,0,0,.35),
-    rgba(0,0,0,.15) 40%,
-    rgba(0,0,0,.65)
-  );
-}
-
-.hero-content {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 28px;
-}
-
-.hero-content h2 {
-  font-size: clamp(30px, 8vw, 44px);
-  color: #fff4dc;
-  text-shadow: 0 3px 15px #000;
-  margin: 0 0 12px;
-}
-
-.hero-content p {
-  color: #fff;
-  font-size: 17px;
-  line-height: 1.7;
-  text-shadow: 0 2px 10px #000;
-}
-
-.hero-content button {
-  max-width: 280px;
-  margin-top: 25px;
-  padding: 16px 22px;
-  border-radius: 30px;
-  background: #d5b779;
-  color: #17352b;
-  font-size: 16px;
-}
-
-/* FULL-SCREEN MESSAGE PANEL */
-
-.message-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  background: rgba(8, 23, 18, .63);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(100%);
-  transition:
-    transform 1s cubic-bezier(.19, 1, .22, 1),
-    opacity .7s ease,
-    visibility .7s;
-}
-
-.message-overlay.show {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.message-panel {
-  width: 100%;
-  height: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-y: auto;
-  padding: 65px 25px 35px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: rgba(18, 45, 36, .48);
-  border: 1px solid rgba(230, 213, 183, .25);
-  color: #fff8ee;
-  text-align: center;
-}
-
-.panel-symbol {
-  font-size: 35px;
-  margin-bottom: 18px;
-  animation: fadeUp .9s .5s both;
-}
-
-.message-panel h2 {
-  color: #f0d7a2;
-  font-size: 27px;
-  margin: 0 0 25px;
-  animation: fadeUp .9s .7s both;
-}
-
-.message-panel .message {
-  width: 100%;
-  max-width: 580px;
-  white-space: pre-line;
-  text-align: center;
-  line-height: 2;
-  font-size: 17px;
-  margin: 0 auto;
-  animation: fadeUp 1.2s 1s both;
-}
-
-.message-panel .signature {
-  animation: fadeUp 1s 1.5s both;
-  margin-top: 28px;
-}
-
-.music-control {
-  position: fixed;
-  right: 20px;
-  top: 20px;
-  z-index: 20;
-  width: auto;
-  padding: 11px 16px;
-  margin: 0;
-  border: 1px solid #e6d5b7;
-  border-radius: 30px;
-  background: rgba(20, 45, 35, .85);
-  color: #fff8ee;
-  font-size: 13px;
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 480px) {
-  .message-panel {
-    padding: 65px 21px 30px;
-  }
-
-  .message-panel .message {
-    font-size: 16px;
-    line-height: 1.85;
-  }
-
-  .message-panel h2 {
-    font-size: 24px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .message-overlay,
-  .message-panel *,
-  .message-panel {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* NEW YEAR CELEBRATION EFFECTS — START ONLY AFTER OPENING THE MESSAGE */
-.celebration-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.message-overlay.show .celebration-layer {
-  opacity: 1;
-}
-
-.celebration-year {
-  position: absolute;
-  top: 8%;
-  left: 50%;
-  transform: translateX(-50%);
-  color: rgba(240, 215, 162, .32);
-  text-shadow: 0 0 25px rgba(240, 215, 162, .25);
-  font: 900 clamp(76px, 22vw, 170px)/1 Arial, sans-serif;
-  letter-spacing: .04em;
-  white-space: nowrap;
-  animation: yearGlow 5s ease-in-out infinite alternate;
-}
-
-.balloon {
-  position: absolute;
-  bottom: -150px;
-  font-size: clamp(34px, 7vw, 58px);
-  opacity: .82;
-  filter: drop-shadow(0 5px 8px rgba(0,0,0,.22));
-  animation: balloonRise var(--duration, 13s) linear var(--delay, 0s) infinite;
-}
-
-.balloon:nth-child(2) { left: 7%; --duration: 15s; --delay: -4s; }
-.balloon:nth-child(3) { left: 24%; --duration: 18s; --delay: -11s; font-size: 40px; }
-.balloon:nth-child(4) { right: 20%; --duration: 16s; --delay: -7s; }
-.balloon:nth-child(5) { right: 5%; --duration: 14s; --delay: -2s; font-size: 46px; }
-
-.sparkle {
-  position: absolute;
-  color: #ffe7a8;
-  font-size: 20px;
-  opacity: 0;
-  animation: sparklePulse 2.8s ease-in-out infinite;
-}
-.sparkle:nth-child(6) { left: 15%; top: 24%; animation-delay: .2s; }
-.sparkle:nth-child(7) { right: 14%; top: 18%; animation-delay: 1s; }
-.sparkle:nth-child(8) { left: 80%; top: 68%; animation-delay: 1.7s; }
-.sparkle:nth-child(9) { left: 9%; top: 73%; animation-delay: .7s; }
-
-.confetti-piece {
-  position: absolute;
-  top: -14px;
-  width: 7px;
-  height: 13px;
-  border-radius: 2px;
-  background: var(--confetti-color, #e8c878);
-  opacity: .8;
-  animation: confettiFall var(--fall, 7s) linear var(--wait, 0s) infinite;
-}
-.confetti-piece:nth-child(10) { left: 12%; --wait: -2s; --fall: 8s; }
-.confetti-piece:nth-child(11) { left: 31%; --wait: -5s; --fall: 9s; }
-.confetti-piece:nth-child(12) { left: 53%; --wait: -1s; --fall: 7s; }
-.confetti-piece:nth-child(13) { left: 72%; --wait: -4s; --fall: 8.5s; }
-.confetti-piece:nth-child(14) { left: 91%; --wait: -6s; --fall: 9.5s; }
-
-.message-panel {
-  position: relative;
-  z-index: 1;
-}
-
-/* Gentle category-specific colour moods */
-.message-overlay.category-love { --confetti-color: #f2a9bd; }
-.message-overlay.category-mum { --confetti-color: #e9a6a9; }
-.message-overlay.category-family { --confetti-color: #f0d18a; }
-.message-overlay.category-friend { --confetti-color: #9bd8d0; }
-.message-overlay.category-thanks { --confetti-color: #d8c6f0; }
-.message-overlay.category-general { --confetti-color: #e8c878; }
-
-.message-overlay.category-love .balloon,
-.message-overlay.category-mum .balloon { filter: hue-rotate(315deg) drop-shadow(0 5px 8px rgba(0,0,0,.22)); }
-.message-overlay.category-friend .balloon { filter: hue-rotate(145deg) drop-shadow(0 5px 8px rgba(0,0,0,.22)); }
-.message-overlay.category-thanks .balloon { filter: hue-rotate(35deg) drop-shadow(0 5px 8px rgba(0,0,0,.22)); }
-
-@keyframes balloonRise {
-  0% { transform: translate3d(0, 0, 0) rotate(-7deg); }
-  50% { transform: translate3d(18px, -55vh, 0) rotate(7deg); }
-  100% { transform: translate3d(-8px, -115vh, 0) rotate(-5deg); }
-}
-
-@keyframes sparklePulse {
-  0%, 100% { opacity: 0; transform: scale(.55) rotate(0deg); }
-  50% { opacity: .9; transform: scale(1.2) rotate(35deg); }
-}
-
-@keyframes confettiFall {
-  0% { transform: translateY(-5vh) rotate(0deg); }
-  100% { transform: translateY(115vh) rotate(650deg); }
-}
-
-@keyframes yearGlow {
-  from { opacity: .45; letter-spacing: .02em; }
-  to { opacity: .9; letter-spacing: .08em; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .celebration-layer *, .celebration-year { animation: none !important; }
-}
-
-
-</style>
-</head>
-
-<body>
-
-<main class="card">
-
-<div class="symbol">🥂 ✨</div>
-
-<h1 id="heading">Cheers to 2027</h1>
-
-<p class="subtitle" id="intro">
-A new year. A fresh chapter. And a message just for you.
-</p>
-
-<!-- CREATOR LOGIN -->
-
-<section id="creatorLogin" class="hidden">
-
-  <input
-    id="accessKey"
-    type="password"
-    placeholder="Creator access key"
-  >
-
-  <button onclick="unlockCreator()">Continue</button>
-
-  <p id="loginError" class="error"></p>
-
-</section>
-
-<!-- CREATOR PAGE -->
-
-<section id="creator" class="hidden">
-
-  <input
-    id="recipient"
-    placeholder="Recipient's name"
-  >
-
-  <select id="category" onchange="updateMessageChoices()">
-    <option value="love">My Love ❤️</option>
-    <option value="mum">My Child's Mum 🌷</option>
-    <option value="family">Family 🎉</option>
-    <option value="friend">Friendship 🤗</option>
-    <option value="thanks">Appreciation ✨</option>
-    <option value="general">General</option>
-  </select>
-
-  <select id="messageChoice">
-    <option value="random">Choose randomly</option>
-  </select>
-
-  <div class="music-section">
-    <h3 class="music-heading">Background Music 🎵</h3>
-    <p class="music-help">Type the exact MP3 filename, just as you do for the photo. Example: discover.mp3. Keep the music file in the same main folder as index.html.</p>
-    <input
-      id="musicFile"
-      type="text"
-      placeholder="Music filename (e.g. discover.mp3)"
-      autocomplete="off"
-    >
-    <label class="music-start-label" for="musicStartTime">Start music at (MM:SS)</label>
-    <input
-      id="musicStartTime"
-      type="text"
-      inputmode="numeric"
-      maxlength="5"
-      pattern="[0-9]{1,2}:[0-5][0-9]"
-      placeholder="00:00"
-      value="00:00"
-      aria-describedby="musicStartHelp"
-    >
-    <p id="musicStartHelp" class="music-start-help">Example: enter 01:15 to begin one minute and fifteen seconds into the song.</p>
-  </div>
-
-  <input
-    id="photoFile"
-    placeholder="Photo filename (e.g. jane.png)"
-  >
-
-  <input
-    id="sender"
-    placeholder="Your name (optional)"
-  >
-
-  <button onclick="createLink()">Create Surprise Link</button>
-
-  <div id="result" class="result"></div>
-
-  <button
-    id="copy"
-    class="secondary hidden"
-    onclick="copyLink()"
-  >
-    Copy Link
-  </button>
-
-  <button
-    id="whatsapp"
-    class="hidden"
-    onclick="shareWhatsApp()"
-  >
-    Share on WhatsApp
-  </button>
-
-</section>
-
-<!-- RECIPIENT EXPERIENCE -->
-
-<section id="recipientView" class="hidden">
-
-  <img
-    class="hero-photo"
-    id="recipientPhoto"
-    src="christmas.png"
-    alt="A special memory"
-  >
-
-  <div class="hero-shade"></div>
-
-  <div class="hero-content">
-
-    <h2 id="recipientHeading"></h2>
-
-    <p>
-      A new year. A fresh chapter.
-      And a message just for you.
-    </p>
-
-    <button id="reveal" onclick="revealMessage()">
-      Open Your Message ❤️
-    </button>
-
-  </div>
-
-  <!-- BACKGROUND MUSIC -->
-
-  <audio id="backgroundMusic" loop preload="auto"></audio>
-
-  <button
-    id="musicControl"
-    class="music-control hidden"
-    onclick="toggleMusic()"
-  >
-    ♫ Pause Music
-  </button>
-
-  <!-- FULL-SCREEN MESSAGE AND CELEBRATION -->
-
-  <div id="messageOverlay" class="message-overlay">
-
-    <div class="celebration-layer" aria-hidden="true">
-      <div class="celebration-year">2027</div>
-      <span class="balloon">🎈</span>
-      <span class="balloon">🎈</span>
-      <span class="balloon">🎈</span>
-      <span class="balloon">🎈</span>
-      <span class="sparkle">✦</span>
-      <span class="sparkle">✧</span>
-      <span class="sparkle">✦</span>
-      <span class="sparkle">✧</span>
-      <span class="confetti-piece"></span>
-      <span class="confetti-piece"></span>
-      <span class="confetti-piece"></span>
-      <span class="confetti-piece"></span>
-      <span class="confetti-piece"></span>
-    </div>
-
-    <div class="message-panel">
-
-      <div class="panel-symbol">❤️ ✨</div>
-
-      <h2>A Message From My Heart</h2>
-
-      <div class="message" id="message"></div>
-
-      <p class="signature" id="signature"></p>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- INVALID LINK -->
-
-<section id="invalidView" class="hidden">
-
-  <p class="subtitle">
-    This surprise link is unavailable.
-    Please check that you have the correct link.
-  </p>
-
-</section>
-
-<div class="footer">
-  MastaComp Solutions
-</div>
-
-</main>
-
-<script>
-
-/* =====================================
+      body.recipient-mode {
+        padding: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: block;
+        overflow: hidden;
+        background: #10251f;
+      }
+
+      .recipient-mode .card {
+        width: 100%;
+        max-width: none;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        text-align: center;
+      }
+
+      .recipient-mode #heading,
+      .recipient-mode #intro,
+      .recipient-mode .symbol,
+      .recipient-mode .footer {
+        display: none;
+      }
+
+      #recipientView {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        background: #10251f;
+      }
+
+      .hero-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        margin: 0;
+        max-height: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .hero-shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.35),
+          rgba(0, 0, 0, 0.15) 40%,
+          rgba(0, 0, 0, 0.65)
+        );
+      }
+
+      .hero-content {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 28px;
+      }
+
+      .hero-content h2 {
+        font-size: clamp(30px, 8vw, 44px);
+        color: #fff4dc;
+        text-shadow: 0 3px 15px #000;
+        margin: 0 0 12px;
+      }
+
+      .hero-content p {
+        color: #fff;
+        font-size: 17px;
+        line-height: 1.7;
+        text-shadow: 0 2px 10px #000;
+      }
+
+      .hero-content button {
+        max-width: 280px;
+        margin-top: 25px;
+        padding: 16px 22px;
+        border-radius: 30px;
+        background: #d5b779;
+        color: #17352b;
+        font-size: 16px;
+      }
+
+      /* FULL-SCREEN MESSAGE PANEL */
+
+      .message-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background: rgba(8, 23, 18, 0.63);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(100%);
+        transition:
+          transform 1s cubic-bezier(0.19, 1, 0.22, 1),
+          opacity 0.7s ease,
+          visibility 0.7s;
+      }
+
+      .message-overlay.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .message-panel {
+        width: 100%;
+        height: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-y: auto;
+        padding: 65px 25px 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: rgba(18, 45, 36, 0.48);
+        border: 1px solid rgba(230, 213, 183, 0.25);
+        color: #fff8ee;
+        text-align: center;
+      }
+
+      .panel-symbol {
+        font-size: 35px;
+        margin-bottom: 18px;
+        animation: fadeUp 0.9s 0.5s both;
+      }
+
+      .message-panel h2 {
+        color: #f0d7a2;
+        font-size: 27px;
+        margin: 0 0 25px;
+        animation: fadeUp 0.9s 0.7s both;
+      }
+
+      .message-panel .message {
+        width: 100%;
+        max-width: 580px;
+        white-space: pre-line;
+        text-align: center;
+        line-height: 2;
+        font-size: 17px;
+        margin: 0 auto;
+        animation: fadeUp 1.2s 1s both;
+      }
+
+      .message-panel .signature {
+        animation: fadeUp 1s 1.5s both;
+        margin-top: 28px;
+      }
+
+      .music-control {
+        position: fixed;
+        right: 20px;
+        top: 20px;
+        z-index: 20;
+        width: auto;
+        padding: 11px 16px;
+        margin: 0;
+        border: 1px solid #e6d5b7;
+        border-radius: 30px;
+        background: rgba(20, 45, 35, 0.85);
+        color: #fff8ee;
+        font-size: 13px;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .message-panel {
+          padding: 65px 21px 30px;
+        }
+
+        .message-panel .message {
+          font-size: 16px;
+          line-height: 1.85;
+        }
+
+        .message-panel h2 {
+          font-size: 24px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .message-overlay,
+        .message-panel *,
+        .message-panel {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      /* NEW YEAR CELEBRATION EFFECTS — START ONLY AFTER OPENING THE MESSAGE */
+      .celebration-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+        opacity: 0;
+      }
+
+      .message-overlay.show .celebration-layer {
+        opacity: 1;
+      }
+
+      .celebration-year {
+        position: absolute;
+        top: 5%;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(240, 215, 162, 0.32);
+        text-shadow: 0 0 25px rgba(240, 215, 162, 0.25);
+        font:
+          900 clamp(76px, 22vw, 170px)/1 Arial,
+          sans-serif;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        animation: yearGlow 5s ease-in-out infinite alternate;
+      }
+
+      .balloon {
+        position: absolute;
+        bottom: -150px;
+        font-size: clamp(34px, 7vw, 58px);
+        opacity: 0.82;
+        filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.22));
+        animation: balloonRise var(--duration, 13s) linear var(--delay, 0s)
+          infinite;
+      }
+
+      .balloon:nth-child(2) {
+        left: 7%;
+        --duration: 15s;
+        --delay: -4s;
+      }
+      .balloon:nth-child(3) {
+        left: 24%;
+        --duration: 18s;
+        --delay: -11s;
+        font-size: 40px;
+      }
+      .balloon:nth-child(4) {
+        right: 20%;
+        --duration: 16s;
+        --delay: -7s;
+      }
+      .balloon:nth-child(5) {
+        right: 5%;
+        --duration: 14s;
+        --delay: -2s;
+        font-size: 46px;
+      }
+
+      .sparkle {
+        position: absolute;
+        color: #ffe7a8;
+        font-size: 20px;
+        opacity: 0;
+        animation: sparklePulse 2.8s ease-in-out infinite;
+      }
+      .sparkle:nth-child(6) {
+        left: 15%;
+        top: 24%;
+        animation-delay: 0.2s;
+      }
+      .sparkle:nth-child(7) {
+        right: 14%;
+        top: 18%;
+        animation-delay: 1s;
+      }
+      .sparkle:nth-child(8) {
+        left: 80%;
+        top: 68%;
+        animation-delay: 1.7s;
+      }
+      .sparkle:nth-child(9) {
+        left: 9%;
+        top: 73%;
+        animation-delay: 0.7s;
+      }
+
+      .confetti-piece {
+        position: absolute;
+        top: -14px;
+        width: 7px;
+        height: 13px;
+        border-radius: 2px;
+        background: var(--confetti-color, #e8c878);
+        opacity: 0.8;
+        animation: confettiFall var(--fall, 7s) linear var(--wait, 0s) infinite;
+      }
+      .confetti-piece:nth-child(10) {
+        left: 12%;
+        --wait: -2s;
+        --fall: 8s;
+      }
+      .confetti-piece:nth-child(11) {
+        left: 31%;
+        --wait: -5s;
+        --fall: 9s;
+      }
+      .confetti-piece:nth-child(12) {
+        left: 53%;
+        --wait: -1s;
+        --fall: 7s;
+      }
+      .confetti-piece:nth-child(13) {
+        left: 72%;
+        --wait: -4s;
+        --fall: 8.5s;
+      }
+      .confetti-piece:nth-child(14) {
+        left: 91%;
+        --wait: -6s;
+        --fall: 9.5s;
+      }
+
+      .message-panel {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Gentle category-specific colour moods */
+      .message-overlay.category-love {
+        --confetti-color: #f2a9bd;
+      }
+      .message-overlay.category-mum {
+        --confetti-color: #e9a6a9;
+      }
+      .message-overlay.category-family {
+        --confetti-color: #f0d18a;
+      }
+      .message-overlay.category-friend {
+        --confetti-color: #9bd8d0;
+      }
+      .message-overlay.category-thanks {
+        --confetti-color: #d8c6f0;
+      }
+      .message-overlay.category-general {
+        --confetti-color: #e8c878;
+      }
+
+      .message-overlay.category-love .balloon,
+      .message-overlay.category-mum .balloon {
+        filter: hue-rotate(315deg) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.22));
+      }
+      .message-overlay.category-friend .balloon {
+        filter: hue-rotate(145deg) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.22));
+      }
+      .message-overlay.category-thanks .balloon {
+        filter: hue-rotate(35deg) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.22));
+      }
+
+      @keyframes balloonRise {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(-7deg);
+        }
+        50% {
+          transform: translate3d(18px, -55vh, 0) rotate(7deg);
+        }
+        100% {
+          transform: translate3d(-8px, -115vh, 0) rotate(-5deg);
+        }
+      }
+
+      @keyframes sparklePulse {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0.55) rotate(0deg);
+        }
+        50% {
+          opacity: 0.9;
+          transform: scale(1.2) rotate(35deg);
+        }
+      }
+
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(-5vh) rotate(0deg);
+        }
+        100% {
+          transform: translateY(115vh) rotate(650deg);
+        }
+      }
+
+      @keyframes yearGlow {
+        from {
+          opacity: 0.45;
+          letter-spacing: 0.02em;
+        }
+        to {
+          opacity: 0.9;
+          letter-spacing: 0.08em;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .celebration-layer *,
+        .celebration-year {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="card">
+      <div class="symbol">🥂 ✨</div>
+
+      <h1 id="heading">Cheers to 2027</h1>
+
+      <p class="subtitle" id="intro">
+        A new year. A fresh chapter. And a message just for you.
+      </p>
+
+      <!-- CREATOR LOGIN -->
+
+      <section id="creatorLogin" class="hidden">
+        <input
+          id="accessKey"
+          type="password"
+          placeholder="Creator access key"
+        />
+
+        <button onclick="unlockCreator()">Continue</button>
+
+        <p id="loginError" class="error"></p>
+      </section>
+
+      <!-- CREATOR PAGE -->
+
+      <section id="creator" class="hidden">
+        <input id="recipient" placeholder="Recipient's name" />
+
+        <select id="category" onchange="updateMessageChoices()">
+          <option value="love">My Love ❤️</option>
+          <option value="mum">My Child's Mum 🌷</option>
+          <option value="family">Family 🎉</option>
+          <option value="friend">Friendship 🤗</option>
+          <option value="thanks">Appreciation ✨</option>
+          <option value="general">General</option>
+        </select>
+
+        <select id="messageChoice">
+          <option value="random">Choose randomly</option>
+        </select>
+
+        <div class="music-section">
+          <h3 class="music-heading">Background Music 🎵</h3>
+          <p class="music-help">
+            Type the exact MP3 filename. Example: discover.mp3.
+          </p>
+          <input
+            id="musicFile"
+            type="text"
+            placeholder="Music filename (e.g. discover.mp3)"
+            autocomplete="off"
+          />
+          <label class="music-start-label" for="musicStartTime"
+            >Start music at (MM:SS)</label
+          >
+          <input
+            id="musicStartTime"
+            type="text"
+            inputmode="numeric"
+            maxlength="5"
+            pattern="[0-9]{1,2}:[0-5][0-9]"
+            placeholder="00:00"
+            value="00:00"
+            aria-describedby="musicStartHelp"
+          />
+          <p id="musicStartHelp" class="music-start-help">
+            Example: enter 01:15 to begin one minute and fifteen seconds into
+            the song.
+          </p>
+        </div>
+
+        <input id="photoFile" placeholder="Photo filename (e.g. jane.png)" />
+
+        <input id="sender" placeholder="Your name (optional)" />
+
+        <button onclick="createLink()">Create Surprise Link</button>
+
+        <div id="result" class="result"></div>
+
+        <button id="copy" class="secondary hidden" onclick="copyLink()">
+          Copy Link
+        </button>
+
+        <button id="whatsapp" class="hidden" onclick="shareWhatsApp()">
+          Share on WhatsApp
+        </button>
+      </section>
+
+      <!-- RECIPIENT EXPERIENCE -->
+
+      <section id="recipientView" class="hidden">
+        <img
+          class="hero-photo"
+          id="recipientPhoto"
+          src="christmas.png"
+          alt="A special memory"
+        />
+
+        <div class="hero-shade"></div>
+
+        <div class="hero-content">
+          <h2 id="recipientHeading"></h2>
+
+          <p>A new year. A fresh chapter. And a message just for you.</p>
+
+          <button id="reveal" onclick="revealMessage()">
+            Open Your Message ❤️
+          </button>
+        </div>
+
+        <!-- BACKGROUND MUSIC -->
+
+        <audio id="backgroundMusic" loop preload="auto"></audio>
+
+        <button
+          id="musicControl"
+          class="music-control hidden"
+          onclick="toggleMusic()"
+        >
+          ♫ Pause Music
+        </button>
+
+        <!-- FULL-SCREEN MESSAGE AND CELEBRATION -->
+
+        <div id="messageOverlay" class="message-overlay">
+          <div class="celebration-layer" aria-hidden="true">
+            <div class="celebration-year">2027</div>
+            <span class="balloon">🎈</span>
+            <span class="balloon">🎈</span>
+            <span class="balloon">🎈</span>
+            <span class="balloon">🎈</span>
+            <span class="sparkle">✦</span>
+            <span class="sparkle">✧</span>
+            <span class="sparkle">✦</span>
+            <span class="sparkle">✧</span>
+            <span class="confetti-piece"></span>
+            <span class="confetti-piece"></span>
+            <span class="confetti-piece"></span>
+            <span class="confetti-piece"></span>
+            <span class="confetti-piece"></span>
+          </div>
+
+          <div class="message-panel">
+            <div class="panel-symbol">✨</div>
+
+            <h2>A Message From My Heart</h2>
+
+            <div class="message" id="message"></div>
+
+            <p class="signature" id="signature"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INVALID LINK -->
+
+      <section id="invalidView" class="hidden">
+        <p class="subtitle">
+          This surprise link is unavailable. Please check that you have the
+          correct link.
+        </p>
+      </section>
+
+      <div class="footer">MasheTriva Enterprises</div>
+    </main>
+
+    <script>
+      /* =====================================
    1. CREATOR SETTINGS
 ===================================== */
 
-// Basic front-end access gate.
-// This is not secure authentication.
+      // Basic front-end access gate.
+      // This is not secure authentication.
 
-const CREATOR_KEY = "mash..";
+      const CREATOR_KEY = "mash..";
 
-/* =====================================
+      /* =====================================
    2. LEGACY MUSIC LINKS
 ===================================== */
 
-// Retained only so older category-based links continue to work.
-const legacyMusicTracks = {
-  love: "love-music.mp3",
-  mum: "mum-music.mp3",
-  family: "family-music.mp3",
-  friend: "friend-music.mp3",
-  thanks: "thanks-music.mp3",
-  general: "general-music.mp3"
-};
+      // Retained only so older category-based links continue to work.
+      const legacyMusicTracks = {
+        love: "love-music.mp3",
+        mum: "mum-music.mp3",
+        family: "family-music.mp3",
+        friend: "friend-music.mp3",
+        thanks: "thanks-music.mp3",
+        general: "general-music.mp3",
+      };
 
-let generatedLink = "";
+      let generatedLink = "";
 
-/* =====================================
+      /* =====================================
    3. NEW YEAR MESSAGES
 ===================================== */
 
-const messages = {
-
-  love: [
-
-`My beautiful love,
+      const messages = {
+        love: [
+          `My beautiful love,
 
 As we welcome another year, I want you to know how grateful I am to have you in my life.
 
@@ -770,7 +859,7 @@ May your dreams grow, your heart remain happy and our journey together become ev
 
 Wishing you a beautiful 2027.`,
 
-`To my favourite person,
+          `To my favourite person,
 
 A new year brings new hopes, new opportunities and another chance to create beautiful memories.
 
@@ -780,7 +869,7 @@ Thank you for being such a special part of my life.
 
 Wishing you a beautiful 2027.`,
 
-`My love,
+          `My love,
 
 Another year is here, and I am grateful for every beautiful moment we have shared.
 
@@ -790,13 +879,11 @@ Whatever the year brings, I hope we continue creating memories worth keeping.
 
 You are special to me, and I hope you never forget that.
 
-Wishing you a beautiful 2027.`
+Wishing you a beautiful 2027.`,
+        ],
 
-  ],
-
-  mum: [
-
-`To a very special woman,
+        mum: [
+          `To a very special woman,
 
 As we begin another year, I want to genuinely appreciate you.
 
@@ -808,7 +895,7 @@ You are appreciated.
 
 Wishing you a beautiful 2027.`,
 
-`To an amazing mother,
+          `To an amazing mother,
 
 A new year is another opportunity to recognise the people who make a difference in our lives.
 
@@ -818,7 +905,7 @@ May life be kind to you and may this year bring you many blessings.
 
 Wishing you a beautiful 2027.`,
 
-`To a special woman,
+          `To a special woman,
 
 As another year begins, I wish you happiness, peace of mind and beautiful experiences.
 
@@ -828,13 +915,11 @@ May your hard work be rewarded, your dreams find direction and your days be fill
 
 You deserve good things.
 
-Wishing you a beautiful 2027.`
+Wishing you a beautiful 2027.`,
+        ],
 
-  ],
-
-  family: [
-
-`Family makes life's journey beautiful.
+        family: [
+          `Family makes life's journey beautiful.
 
 As we welcome a new year, I wish you good health, peace, happiness and success.
 
@@ -844,19 +929,17 @@ Here's to fresh beginnings and countless blessings.
 
 Wishing you a beautiful 2027.`,
 
-`May this new year open doors to wonderful opportunities and bring happiness into your home.
+          `May this new year open doors to wonderful opportunities and bring happiness into your home.
 
 May your days be filled with laughter, your heart with peace and your journey with success.
 
 Wishing you a beautiful year ahead.
 
-Wishing you a beautiful 2027.`
+Wishing you a beautiful 2027.`,
+        ],
 
-  ],
-
-  friend: [
-
-`Good friends make life's journey brighter.
+        friend: [
+          `Good friends make life's journey brighter.
 
 Thank you for the conversations, laughter, support and memories. I genuinely appreciate having you as part of my journey.
 
@@ -866,19 +949,17 @@ Here's to more beautiful memories ahead.
 
 Wishing you a beautiful 2027.`,
 
-`A little reminder as we begin another year: you are appreciated.
+          `A little reminder as we begin another year: you are appreciated.
 
 May the coming months bring you reasons to smile, dreams worth pursuing and beautiful experiences to remember.
 
 Wishing you nothing but the best.
 
-Wishing you a beautiful 2027.`
+Wishing you a beautiful 2027.`,
+        ],
 
-  ],
-
-  thanks: [
-
-`Some people make life brighter simply by being in it.
+        thanks: [
+          `Some people make life brighter simply by being in it.
 
 I want to thank you for your kindness, support and the little things that make a difference.
 
@@ -888,19 +969,17 @@ You are appreciated.
 
 Wishing you a beautiful 2027.`,
 
-`This is a little message of appreciation.
+          `This is a little message of appreciation.
 
 Thank you for being someone worth appreciating. Your kindness and goodness do not go unnoticed.
 
 May this year bring you beautiful opportunities, meaningful achievements and countless reasons to be grateful.
 
-Wishing you a beautiful 2027.`
+Wishing you a beautiful 2027.`,
+        ],
 
-  ],
-
-  general: [
-
-`A new year brings fresh opportunities and beautiful possibilities.
+        general: [
+          `A new year brings fresh opportunities and beautiful possibilities.
 
 May your days be filled with happiness, your heart with peace and your journey with success.
 
@@ -908,7 +987,7 @@ Wishing you good health, wonderful experiences and countless reasons to smile.
 
 Wishing you a beautiful 2027.`,
 
-`May this year be a fresh chapter filled with hope, growth and beautiful surprises.
+          `May this year be a fresh chapter filled with hope, growth and beautiful surprises.
 
 May you achieve the things you have been working towards and find happiness in the little moments along the way.
 
@@ -916,446 +995,397 @@ Wishing you a wonderful year ahead.
 
 Wishing you a beautiful 2027.`,
 
-`As another year begins, may you find courage to pursue your dreams, strength to overcome challenges and joy in every little victory.
+          `As another year begins, may you find courage to pursue your dreams, strength to overcome challenges and joy in every little victory.
 
 May good things find their way to you.
 
-Wishing you a beautiful 2027.`
+Wishing you a beautiful 2027.`,
+        ],
+      };
 
-  ]
-
-};
-
-/* =====================================
+      /* =====================================
    4. CATEGORY-SPECIFIC MESSAGE INTRODUCTIONS
 ===================================== */
 
-const categoryIntroductions = {
-  love: "A little piece of my heart, just for you.",
-  mum: "With gratitude for all that you are.",
-  family: "A little love for the people I call home.",
-  friend: "For the friend who makes life brighter.",
-  thanks: "A note of gratitude, just for you.",
-  general: "A little New Year surprise, made for you."
-};
+      const categoryIntroductions = {
+        love: "A little piece of my heart, just for you.",
+        mum: "With gratitude for all that you are.",
+        family: "A little love for the people I call home.",
+        friend: "For the friend who makes life brighter.",
+        thanks: "A note of gratitude, just for you.",
+        general: "A little New Year surprise, made for you.",
+      };
 
-/* =====================================
+      /* =====================================
    5. DEFAULT CATEGORY PHOTOS
 ===================================== */
 
-const photos = {
-  love: "love-photo.png",
-  mum: "mum-photo.png",
-  family: "christmas.png",
-  friend: "christmas.png",
-  thanks: "christmas.png",
-  general: "christmas.png"
-};
+      const photos = {
+        love: "love-photo.png",
+        mum: "mum-photo.png",
+        family: "christmas.png",
+        friend: "christmas.png",
+        thanks: "christmas.png",
+        general: "christmas.png",
+      };
 
-/* =====================================
+      /* =====================================
    6. READ THE RECIPIENT LINK
 ===================================== */
 
-const params = new URLSearchParams(window.location.search);
+      const params = new URLSearchParams(window.location.search);
 
-const recipientName = params.get("to");
-const category = params.get("c");
-const senderName = params.get("from");
-const messageNumber = Number(params.get("s"));
-const personalPhoto = params.get("p");
-const selectedMusicFromLink = params.get("m");
-const startTimeFromLink = params.get("t");
-const startSecondsFromLink = startTimeFromLink === null ? 0 : Number(startTimeFromLink);
+      const recipientName = params.get("to");
+      const category = params.get("c");
+      const senderName = params.get("from");
+      const messageNumber = Number(params.get("s"));
+      const personalPhoto = params.get("p");
+      const selectedMusicFromLink = params.get("m");
+      const startTimeFromLink = params.get("t");
+      const startSecondsFromLink =
+        startTimeFromLink === null ? 0 : Number(startTimeFromLink);
 
-const validPhoto =
-  !personalPhoto ||
-  /^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(personalPhoto);
+      const validPhoto =
+        !personalPhoto ||
+        /^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(personalPhoto);
 
-const validMusic =
-  !selectedMusicFromLink ||
-  /^[a-zA-Z0-9_-]+\.mp3$/i.test(selectedMusicFromLink) ||
-  ["original-love", "original-mum", "original-family", "original-friend", "original-thanks", "original-general"].includes(selectedMusicFromLink);
+      const validMusic =
+        !selectedMusicFromLink ||
+        /^[a-zA-Z0-9_-]+\.mp3$/i.test(selectedMusicFromLink) ||
+        [
+          "original-love",
+          "original-mum",
+          "original-family",
+          "original-friend",
+          "original-thanks",
+          "original-general",
+        ].includes(selectedMusicFromLink);
 
-const validStartTime =
-  startTimeFromLink === null ||
-  (Number.isFinite(startSecondsFromLink) && startSecondsFromLink >= 0);
+      const validStartTime =
+        startTimeFromLink === null ||
+        (Number.isFinite(startSecondsFromLink) && startSecondsFromLink >= 0);
 
-const hasValidLink =
-  Boolean(recipientName) &&
-  Object.prototype.hasOwnProperty.call(messages, category) &&
-  Number.isInteger(messageNumber) &&
-  messageNumber >= 0 &&
-  messageNumber < messages[category].length &&
-  validPhoto &&
-  validMusic &&
-  validStartTime;
+      const hasValidLink =
+        Boolean(recipientName) &&
+        Object.prototype.hasOwnProperty.call(messages, category) &&
+        Number.isInteger(messageNumber) &&
+        messageNumber >= 0 &&
+        messageNumber < messages[category].length &&
+        validPhoto &&
+        validMusic &&
+        validStartTime;
 
-/* =====================================
+      /* =====================================
    6. SHOW THE CORRECT PAGE
 ===================================== */
 
-if (hasValidLink) {
+      if (hasValidLink) {
+        document.body.classList.add("recipient-mode");
 
-  document.body.classList.add("recipient-mode");
+        document.getElementById("recipientView").classList.remove("hidden");
 
-  document.getElementById("recipientView")
-    .classList.remove("hidden");
+        document.getElementById("heading").textContent = "Cheers to 2027 🥂";
 
-  document.getElementById("heading").textContent =
-    "Cheers to 2027 🥂";
+        document.getElementById("intro").textContent =
+          "A new year. A fresh chapter. And a message just for you.";
 
-  document.getElementById("intro").textContent =
-    "A new year. A fresh chapter. And a message just for you.";
+        document.getElementById("recipientHeading").textContent =
+          recipientName + " ❤️";
 
-  document.getElementById("recipientHeading").textContent =
-    recipientName + " ❤️";
+        const photoElement = document.getElementById("recipientPhoto");
 
-  const photoElement =
-    document.getElementById("recipientPhoto");
+        photoElement.onerror = function () {
+          this.onerror = null;
+          this.src = "christmas.png";
+        };
 
-  photoElement.onerror = function() {
-    this.onerror = null;
-    this.src = "christmas.png";
-  };
+        photoElement.src = personalPhoto || photos[category] || "christmas.png";
 
-  photoElement.src =
-    personalPhoto || photos[category] || "christmas.png";
+        // Use the exact song selected by the creator. Older links without "m"
+        // continue using their original category-specific music file.
+        const music = document.getElementById("backgroundMusic");
+        const oldLinkMusic = {
+          "original-love": "love-music.mp3",
+          "original-mum": "mum-music.mp3",
+          "original-family": "family-music.mp3",
+          "original-friend": "friend-music.mp3",
+          "original-thanks": "thanks-music.mp3",
+          "original-general": "general-music.mp3",
+        };
+        music.src = selectedMusicFromLink
+          ? oldLinkMusic[selectedMusicFromLink] || selectedMusicFromLink
+          : legacyMusicTracks[category] || legacyMusicTracks.general;
 
-  // Use the exact song selected by the creator. Older links without "m"
-  // continue using their original category-specific music file.
-  const music = document.getElementById("backgroundMusic");
-  const oldLinkMusic = {
-    "original-love": "love-music.mp3",
-    "original-mum": "mum-music.mp3",
-    "original-family": "family-music.mp3",
-    "original-friend": "friend-music.mp3",
-    "original-thanks": "thanks-music.mp3",
-    "original-general": "general-music.mp3"
-  };
-  music.src = selectedMusicFromLink
-    ? (oldLinkMusic[selectedMusicFromLink] || selectedMusicFromLink)
-    : (legacyMusicTracks[category] || legacyMusicTracks.general);
+        // Seek to the creator's chosen starting point once the track duration is known.
+        music.addEventListener(
+          "loadedmetadata",
+          function () {
+            const requestedStart =
+              startTimeFromLink === null ? 0 : startSecondsFromLink;
+            music.currentTime =
+              requestedStart < music.duration ? requestedStart : 0;
+          },
+          { once: true },
+        );
 
-  // Seek to the creator's chosen starting point once the track duration is known.
-  music.addEventListener("loadedmetadata", function() {
-    const requestedStart = startTimeFromLink === null ? 0 : startSecondsFromLink;
-    music.currentTime = requestedStart < music.duration ? requestedStart : 0;
-  }, { once: true });
+        music.load();
+      } else if (window.location.search) {
+        document.getElementById("invalidView").classList.remove("hidden");
+      } else {
+        document.getElementById("creatorLogin").classList.remove("hidden");
+      }
 
-  music.load();
-
-} else if (window.location.search) {
-
-  document.getElementById("invalidView")
-    .classList.remove("hidden");
-
-} else {
-
-  document.getElementById("creatorLogin")
-    .classList.remove("hidden");
-
-}
-
-/* =====================================
+      /* =====================================
    7. CREATOR ACCESS
 ===================================== */
 
-function unlockCreator() {
+      function unlockCreator() {
+        const enteredKey = document.getElementById("accessKey").value;
 
-  const enteredKey =
-    document.getElementById("accessKey").value;
+        if (enteredKey !== CREATOR_KEY) {
+          document.getElementById("loginError").textContent =
+            "Incorrect access key. Please try again.";
 
-  if (enteredKey !== CREATOR_KEY) {
+          return;
+        }
 
-    document.getElementById("loginError").textContent =
-      "Incorrect access key. Please try again.";
+        document.getElementById("creatorLogin").classList.add("hidden");
 
-    return;
-  }
+        document.getElementById("creator").classList.remove("hidden");
 
-  document.getElementById("creatorLogin")
-    .classList.add("hidden");
+        document.getElementById("heading").textContent =
+          "Create a 2027 Surprise ❤️";
 
-  document.getElementById("creator")
-    .classList.remove("hidden");
+        document.getElementById("intro").textContent =
+          "Create a personal New Year message for someone special.";
+      }
 
-  document.getElementById("heading").textContent =
-    "Create a 2027 Surprise ❤️";
-
-  document.getElementById("intro").textContent =
-    "Create a personal New Year message for someone special.";
-
-}
-
-/* =====================================
+      /* =====================================
    8. MESSAGE SELECTION
 ===================================== */
 
-function updateMessageChoices() {
+      function updateMessageChoices() {
+        const selectedCategory = document.getElementById("category").value;
 
-  const selectedCategory =
-    document.getElementById("category").value;
+        const selector = document.getElementById("messageChoice");
 
-  const selector =
-    document.getElementById("messageChoice");
+        selector.innerHTML = "";
 
-  selector.innerHTML = "";
+        const randomOption = document.createElement("option");
 
-  const randomOption = document.createElement("option");
+        randomOption.value = "random";
+        randomOption.textContent = "Choose randomly";
 
-  randomOption.value = "random";
-  randomOption.textContent = "Choose randomly";
+        selector.appendChild(randomOption);
 
-  selector.appendChild(randomOption);
+        messages[selectedCategory].forEach((message, index) => {
+          const option = document.createElement("option");
 
-  messages[selectedCategory].forEach((message, index) => {
+          option.value = index;
+          option.textContent = "Message " + (index + 1);
 
-    const option = document.createElement("option");
+          selector.appendChild(option);
+        });
+      }
 
-    option.value = index;
-    option.textContent = "Message " + (index + 1);
+      updateMessageChoices();
 
-    selector.appendChild(option);
-
-  });
-
-}
-
-updateMessageChoices();
-
-/* =====================================
+      /* =====================================
    9. MUSIC START-TIME INPUT
 ===================================== */
 
-function parseMusicStartTime() {
-  const field = document.getElementById("musicStartTime");
-  const value = field.value.trim() || "00:00";
-  const match = value.match(/^(\d{1,2}):([0-5]\d)$/);
+      function parseMusicStartTime() {
+        const field = document.getElementById("musicStartTime");
+        const value = field.value.trim() || "00:00";
+        const match = value.match(/^(\d{1,2}):([0-5]\d)$/);
 
-  if (!match) {
-    alert("Enter the starting point as minutes:seconds, for example 01:15.");
-    field.focus();
-    return null;
-  }
+        if (!match) {
+          alert(
+            "Enter the starting point as minutes:seconds, for example 01:15.",
+          );
+          field.focus();
+          return null;
+        }
 
-  return (Number(match[1]) * 60) + Number(match[2]);
-}
+        return Number(match[1]) * 60 + Number(match[2]);
+      }
 
-/* =====================================
+      /* =====================================
    10. CREATE PERSONAL SURPRISE LINKS
 ===================================== */
 
-function createLink() {
+      function createLink() {
+        const name = document.getElementById("recipient").value.trim();
 
-  const name =
-    document.getElementById("recipient").value.trim();
+        const selectedCategory = document.getElementById("category").value;
 
-  const selectedCategory =
-    document.getElementById("category").value;
+        const sender = document.getElementById("sender").value.trim();
 
-  const sender =
-    document.getElementById("sender").value.trim();
+        const photo = document.getElementById("photoFile").value.trim();
 
-  const photo =
-    document.getElementById("photoFile").value.trim();
+        const musicFile = document.getElementById("musicFile").value.trim();
 
-  const musicFile =
-    document.getElementById("musicFile").value.trim();
+        const choice = document.getElementById("messageChoice").value;
 
-  const choice =
-    document.getElementById("messageChoice").value;
+        if (!name) {
+          alert("Please enter the recipient's name.");
+          return;
+        }
 
-  if (!name) {
-    alert("Please enter the recipient's name.");
-    return;
-  }
+        if (photo && !/^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(photo)) {
+          alert("Enter a valid photo filename, e.g. jane.png");
+          return;
+        }
 
-  if (
-    photo &&
-    !/^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(photo)
-  ) {
-    alert("Enter a valid photo filename, e.g. jane.png");
-    return;
-  }
+        if (musicFile && !/^[a-zA-Z0-9_-]+\.mp3$/i.test(musicFile)) {
+          alert("Enter a valid MP3 filename, e.g. discover.mp3");
+          return;
+        }
 
-  if (
-    musicFile &&
-    !/^[a-zA-Z0-9_-]+\.mp3$/i.test(musicFile)
-  ) {
-    alert("Enter a valid MP3 filename, e.g. discover.mp3");
-    return;
-  }
+        const number =
+          choice === "random"
+            ? Math.floor(Math.random() * messages[selectedCategory].length)
+            : Number(choice);
 
-  const number = choice === "random"
-    ? Math.floor(Math.random() * messages[selectedCategory].length)
-    : Number(choice);
+        if (
+          !Number.isInteger(number) ||
+          number < 0 ||
+          number >= messages[selectedCategory].length
+        ) {
+          alert("Please select a valid message.");
+          return;
+        }
 
-  if (
-    !Number.isInteger(number) ||
-    number < 0 ||
-    number >= messages[selectedCategory].length
-  ) {
-    alert("Please select a valid message.");
-    return;
-  }
+        const url = new URL(window.location.href);
 
-  const url = new URL(window.location.href);
+        url.search = "";
+        url.hash = "";
 
-  url.search = "";
-  url.hash = "";
+        url.searchParams.set("c", selectedCategory);
+        url.searchParams.set("s", number);
+        url.searchParams.set("to", name);
 
-  url.searchParams.set("c", selectedCategory);
-  url.searchParams.set("s", number);
-  url.searchParams.set("to", name);
+        if (sender) {
+          url.searchParams.set("from", sender);
+        }
 
-  if (sender) {
-    url.searchParams.set("from", sender);
-  }
+        if (photo) {
+          url.searchParams.set("p", photo);
+        }
 
-  if (photo) {
-    url.searchParams.set("p", photo);
-  }
+        const startSeconds = parseMusicStartTime();
+        if (startSeconds === null) return;
 
-  const startSeconds = parseMusicStartTime();
-  if (startSeconds === null) return;
+        if (musicFile) {
+          url.searchParams.set("m", musicFile);
+        }
+        url.searchParams.set("t", String(startSeconds));
 
-  if (musicFile) {
-    url.searchParams.set("m", musicFile);
-  }
-  url.searchParams.set("t", String(startSeconds));
+        generatedLink = url.toString();
 
-  generatedLink = url.toString();
+        document.getElementById("result").textContent = generatedLink;
 
-  document.getElementById("result").textContent =
-    generatedLink;
+        document.getElementById("copy").classList.remove("hidden");
 
-  document.getElementById("copy")
-    .classList.remove("hidden");
+        document.getElementById("whatsapp").classList.remove("hidden");
+      }
 
-  document.getElementById("whatsapp")
-    .classList.remove("hidden");
-
-}
-
-/* =====================================
+      /* =====================================
    11. COPY AND SHARE
 ===================================== */
 
-async function copyLink() {
+      async function copyLink() {
+        if (!generatedLink) return;
 
-  if (!generatedLink) return;
+        try {
+          await navigator.clipboard.writeText(generatedLink);
 
-  try {
+          alert("Your surprise link has been copied!");
+        } catch (error) {
+          prompt("Copy your surprise link:", generatedLink);
+        }
+      }
 
-    await navigator.clipboard.writeText(generatedLink);
+      function shareWhatsApp() {
+        if (!generatedLink) return;
 
-    alert("Your surprise link has been copied!");
+        const name = document.getElementById("recipient").value.trim();
 
-  } catch (error) {
+        const text = `Hey ${name} ❤️ I made something for you. 😊\n\n${generatedLink}`;
 
-    prompt("Copy your surprise link:", generatedLink);
+        window.open(
+          "https://wa.me/?text=" + encodeURIComponent(text),
+          "_blank",
+        );
+      }
 
-  }
-
-}
-
-function shareWhatsApp() {
-
-  if (!generatedLink) return;
-
-  const name =
-    document.getElementById("recipient").value.trim();
-
-  const text =
-    `Hey ${name} ❤️ I made something for you. Tap the link 😊\n\n${generatedLink}`;
-
-  window.open(
-    "https://wa.me/?text=" + encodeURIComponent(text),
-    "_blank"
-  );
-
-}
-
-/* =====================================
+      /* =====================================
    12. REVEAL MESSAGE AND PLAY MUSIC
 ===================================== */
 
-function revealMessage() {
+      function revealMessage() {
+        if (!hasValidLink) return;
 
-  if (!hasValidLink) return;
+        // Prepare the personal message.
+        document.getElementById("message").textContent =
+          messages[category][messageNumber];
 
-  // Prepare the personal message.
-  document.getElementById("message").textContent =
-    messages[category][messageNumber];
+        document.getElementById("signature").textContent =
+          "With love, " + (senderName || "Patrick") + " ❤️";
 
-  document.getElementById("signature").textContent =
-    "With love, " + (senderName || "Patrick") + " ❤️";
+        // Set a personal introduction and category mood before the reveal.
+        const messageOverlay = document.getElementById("messageOverlay");
+        messageOverlay.classList.add("category-" + category);
+        document.querySelector(".message-panel h2").textContent =
+          categoryIntroductions[category] || categoryIntroductions.general;
 
-  // Set a personal introduction and category mood before the reveal.
-  const messageOverlay = document.getElementById("messageOverlay");
-  messageOverlay.classList.add("category-" + category);
-  document.querySelector(".message-panel h2").textContent =
-    categoryIntroductions[category] || categoryIntroductions.general;
+        // Reveal the message and celebration effects together after the tap.
+        messageOverlay.classList.add("show");
 
-  // Reveal the message and celebration effects together after the tap.
-  messageOverlay.classList.add("show");
+        // Hide the opening button.
+        document.getElementById("reveal").classList.add("hidden");
 
-  // Hide the opening button.
-  document.getElementById("reveal")
-    .classList.add("hidden");
+        // Start the selected music from the chosen starting point after the user's tap.
+        const music = document.getElementById("backgroundMusic");
 
-  // Start the selected music from the chosen starting point after the user's tap.
-  const music =
-    document.getElementById("backgroundMusic");
+        const musicButton = document.getElementById("musicControl");
 
-  const musicButton =
-    document.getElementById("musicControl");
+        musicButton.classList.remove("hidden");
 
-  musicButton.classList.remove("hidden");
+        music
+          .play()
+          .then(() => {
+            musicButton.textContent = "♫ Pause Music";
+          })
+          .catch(() => {
+            musicButton.textContent = "♫ Play Music";
+          });
+      }
 
-  music.play()
-    .then(() => {
-      musicButton.textContent = "♫ Pause Music";
-    })
-    .catch(() => {
-      musicButton.textContent = "♫ Play Music";
-    });
-
-}
-
-/* =====================================
+      /* =====================================
    13. MUSIC CONTROL
 ===================================== */
 
-function toggleMusic() {
+      function toggleMusic() {
+        const music = document.getElementById("backgroundMusic");
 
-  const music =
-    document.getElementById("backgroundMusic");
+        const musicButton = document.getElementById("musicControl");
 
-  const musicButton =
-    document.getElementById("musicControl");
+        if (music.paused) {
+          music
+            .play()
+            .then(() => {
+              musicButton.textContent = "♫ Pause Music";
+            })
+            .catch(() => {
+              musicButton.textContent = "♫ Play Music";
+            });
+        } else {
+          music.pause();
 
-  if (music.paused) {
-
-    music.play()
-      .then(() => {
-        musicButton.textContent = "♫ Pause Music";
-      })
-      .catch(() => {
-        musicButton.textContent = "♫ Play Music";
-      });
-
-  } else {
-
-    music.pause();
-
-    musicButton.textContent = "♫ Play Music";
-
-  }
-
-}
-
-</script>
-
-</body>
+          musicButton.textContent = "♫ Play Music";
+        }
+      }
+    </script>
+  </body>
 </html>
