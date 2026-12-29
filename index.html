@@ -22,7 +22,6 @@
 <meta name="twitter:image" content="https://private.mastacompsolutions.co.ke/share-card.png">
 
 <style>
-
 * {
   box-sizing: border-box;
 }
@@ -100,6 +99,11 @@ button.secondary {
   background: #fffaf2;
 }
 
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
 .hidden {
   display: none !important;
 }
@@ -144,6 +148,42 @@ button.secondary {
   margin-top: 28px;
   font: 11px Arial, sans-serif;
   color: #b9c5bb;
+}
+
+/* MUSIC SELECTOR */
+
+.music-picker {
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid rgba(198, 167, 106, .7);
+  border-radius: 14px;
+  background: rgba(255,255,255,.06);
+  text-align: left;
+}
+
+.music-picker label {
+  display: block;
+  margin-bottom: 8px;
+  color: #f0d7a2;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.music-picker small {
+  display: block;
+  color: #e6d5b7;
+  line-height: 1.5;
+}
+
+.music-picker button {
+  margin-top: 4px;
+}
+
+.music-status {
+  min-height: 18px;
+  margin: 8px 0 0;
+  color: #e6d5b7;
+  font: 12px Arial, sans-serif;
 }
 
 /* =====================================
@@ -343,6 +383,7 @@ body.recipient-mode {
     opacity: 0;
     transform: translateY(25px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -372,7 +413,6 @@ body.recipient-mode {
     transition: none !important;
   }
 }
-
 </style>
 </head>
 
@@ -413,7 +453,10 @@ A new year. A fresh chapter. And a message just for you.
     placeholder="Recipient's name"
   >
 
-  <select id="category" onchange="updateMessageChoices()">
+  <select
+    id="category"
+    onchange="updateMessageChoices(); updateMusicChoices()"
+  >
     <option value="love">My Love ❤️</option>
     <option value="mum">My Child's Mum 🌷</option>
     <option value="family">Family 🎉</option>
@@ -426,6 +469,40 @@ A new year. A fresh chapter. And a message just for you.
     <option value="random">Choose randomly</option>
   </select>
 
+  <!-- MUSIC LIBRARY SELECTOR -->
+
+  <div class="music-picker">
+
+    <label for="musicChoice">
+      Choose background music 🎵
+    </label>
+
+    <small>
+      Select a track for this person.
+      You can preview it before creating the link.
+    </small>
+
+    <select id="musicChoice"></select>
+
+    <button
+      type="button"
+      class="secondary"
+      id="previewMusicButton"
+      onclick="previewMusic()"
+    >
+      ▶ Preview Music
+    </button>
+
+    <p
+      id="musicPreviewStatus"
+      class="music-status"
+      aria-live="polite"
+    ></p>
+
+    <audio id="musicPreview" preload="none"></audio>
+
+  </div>
+
   <input
     id="photoFile"
     placeholder="Photo filename (e.g. jane.png)"
@@ -436,7 +513,9 @@ A new year. A fresh chapter. And a message just for you.
     placeholder="Your name (optional)"
   >
 
-  <button onclick="createLink()">Create Surprise Link</button>
+  <button onclick="createLink()">
+    Create Surprise Link
+  </button>
 
   <div id="result" class="result"></div>
 
@@ -541,16 +620,124 @@ A new year. A fresh chapter. And a message just for you.
    1. CREATOR SETTINGS
 ===================================== */
 
-// Basic front-end access gate.
-// This is not secure authentication.
+// Replace this placeholder with your existing creator key.
+// Remember: a key stored in front-end JavaScript is not secure authentication.
 
-const CREATOR_KEY = "mash..";
+const CREATOR_KEY = "REPLACE_WITH_YOUR_EXISTING_KEY";
+
 
 /* =====================================
-   2. CATEGORY MUSIC TRACKS
+   2. FIXED MUSIC LIBRARY
 ===================================== */
 
-const musicTracks = {
+// All music files are stored in the music folder.
+
+const musicLibrary = {
+
+  love: [
+    {
+      id: "love-1",
+      name: "Love 1 — Romantic Piano",
+      file: "music/love-1.mp3"
+    },
+    {
+      id: "love-2",
+      name: "Love 2 — Forever Yours",
+      file: "music/love-2.mp3"
+    },
+    {
+      id: "love-3",
+      name: "Love 3 — Beautiful Memories",
+      file: "music/love-3.mp3"
+    }
+  ],
+
+  mum: [
+    {
+      id: "mum-1",
+      name: "Mum 1 — A Mother's Love",
+      file: "music/mum-1.mp3"
+    },
+    {
+      id: "mum-2",
+      name: "Mum 2 — Gentle Gratitude",
+      file: "music/mum-2.mp3"
+    },
+    {
+      id: "mum-3",
+      name: "Mum 3 — Heartfelt Memories",
+      file: "music/mum-3.mp3"
+    }
+  ],
+
+  family: [
+    {
+      id: "family-1",
+      name: "Family 1 — Together Again",
+      file: "music/family-1.mp3"
+    },
+    {
+      id: "family-2",
+      name: "Family 2 — Home & Happiness",
+      file: "music/family-2.mp3"
+    },
+    {
+      id: "family-3",
+      name: "Family 3 — Family Moments",
+      file: "music/family-3.mp3"
+    }
+  ],
+
+  friend: [
+    {
+      id: "friend-1",
+      name: "Friend 1 — Good Times",
+      file: "music/friend-1.mp3"
+    },
+    {
+      id: "friend-2",
+      name: "Friend 2 — Golden Memories",
+      file: "music/friend-2.mp3"
+    }
+  ],
+
+  thanks: [
+    {
+      id: "thanks-1",
+      name: "Thanks 1 — With Gratitude",
+      file: "music/thanks-1.mp3"
+    },
+    {
+      id: "thanks-2",
+      name: "Thanks 2 — Quiet Appreciation",
+      file: "music/thanks-2.mp3"
+    }
+  ],
+
+  general: [
+    {
+      id: "general-1",
+      name: "General 1 — New Beginnings",
+      file: "music/general-1.mp3"
+    },
+    {
+      id: "general-2",
+      name: "General 2 — Hopeful Journey",
+      file: "music/general-2.mp3"
+    },
+    {
+      id: "general-3",
+      name: "General 3 — A Brighter Year",
+      file: "music/general-3.mp3"
+    }
+  ]
+
+};
+
+
+// Original music files are retained for older personalised links.
+
+const legacyMusicTracks = {
   love: "love-music.mp3",
   mum: "mum-music.mp3",
   family: "family-music.mp3",
@@ -558,6 +745,7 @@ const musicTracks = {
   thanks: "thanks-music.mp3",
   general: "general-music.mp3"
 };
+
 
 /* =====================================
    3. NEW YEAR MESSAGES
@@ -733,6 +921,7 @@ Wishing you a beautiful 2027.`
 
 };
 
+
 /* =====================================
    4. DEFAULT CATEGORY PHOTOS
 ===================================== */
@@ -746,6 +935,7 @@ const photos = {
   general: "christmas.png"
 };
 
+
 /* =====================================
    5. READ THE RECIPIENT LINK
 ===================================== */
@@ -757,10 +947,24 @@ const category = params.get("c");
 const senderName = params.get("from");
 const messageNumber = Number(params.get("s"));
 const personalPhoto = params.get("p");
+const selectedMusicId = params.get("m");
 
 const validPhoto =
   !personalPhoto ||
   /^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(personalPhoto);
+
+
+// Check whether the selected music belongs to the selected category.
+
+const validMusic =
+  !selectedMusicId ||
+  (
+    musicLibrary[category] &&
+    musicLibrary[category].some(
+      track => track.id === selectedMusicId
+    )
+  );
+
 
 const hasValidLink =
   Boolean(recipientName) &&
@@ -768,7 +972,9 @@ const hasValidLink =
   Number.isInteger(messageNumber) &&
   messageNumber >= 0 &&
   messageNumber < messages[category].length &&
-  validPhoto;
+  validPhoto &&
+  validMusic;
+
 
 /* =====================================
    6. SHOW THE CORRECT PAGE
@@ -801,12 +1007,29 @@ if (hasValidLink) {
   photoElement.src =
     personalPhoto || photos[category] || "christmas.png";
 
-  // Automatically select the music for this category.
+
+  // Select the exact music chosen by the creator.
+
   const music =
     document.getElementById("backgroundMusic");
 
-  music.src = musicTracks[category] || musicTracks.general;
+  const chosenTrack = selectedMusicId
+    ? musicLibrary[category].find(
+        track => track.id === selectedMusicId
+      )
+    : null;
+
+  // Older links continue using the original category music.
+
+  music.src = chosenTrack
+    ? chosenTrack.file
+    : (
+        legacyMusicTracks[category] ||
+        legacyMusicTracks.general
+      );
+
   music.load();
+
 
 } else if (window.location.search) {
 
@@ -819,6 +1042,7 @@ if (hasValidLink) {
     .classList.remove("hidden");
 
 }
+
 
 /* =====================================
    7. CREATOR ACCESS
@@ -850,6 +1074,7 @@ function unlockCreator() {
     "Create a personal New Year message for someone special.";
 
 }
+
 
 /* =====================================
    8. MESSAGE SELECTION
@@ -885,10 +1110,148 @@ function updateMessageChoices() {
 
 }
 
-updateMessageChoices();
 
 /* =====================================
-   9. CREATE PERSONAL SURPRISE LINKS
+   9. MUSIC SELECTION
+===================================== */
+
+function updateMusicChoices() {
+
+  stopMusicPreview();
+
+  const selectedCategory =
+    document.getElementById("category").value;
+
+  const selector =
+    document.getElementById("musicChoice");
+
+  selector.innerHTML = "";
+
+  musicLibrary[selectedCategory].forEach(track => {
+
+    const option = document.createElement("option");
+
+    option.value = track.id;
+    option.textContent = track.name;
+
+    selector.appendChild(option);
+
+  });
+
+}
+
+
+// Stop the preview when changing the selected track.
+
+function stopMusicPreview() {
+
+  const preview =
+    document.getElementById("musicPreview");
+
+  const button =
+    document.getElementById("previewMusicButton");
+
+  const status =
+    document.getElementById("musicPreviewStatus");
+
+  preview.pause();
+  preview.currentTime = 0;
+
+  button.textContent = "▶ Preview Music";
+
+  status.textContent = "";
+
+}
+
+
+// Preview the selected music.
+
+function previewMusic() {
+
+  const selectedCategory =
+    document.getElementById("category").value;
+
+  const selectedId =
+    document.getElementById("musicChoice").value;
+
+  const track = musicLibrary[selectedCategory].find(
+    item => item.id === selectedId
+  );
+
+  if (!track) return;
+
+  const preview =
+    document.getElementById("musicPreview");
+
+  const button =
+    document.getElementById("previewMusicButton");
+
+  const status =
+    document.getElementById("musicPreviewStatus");
+
+
+  // If the same track is already playing, stop it.
+
+  if (
+    !preview.paused &&
+    preview.src.endsWith(track.file)
+  ) {
+
+    stopMusicPreview();
+
+    return;
+  }
+
+
+  preview.pause();
+
+  preview.src = track.file;
+  preview.currentTime = 0;
+
+  status.textContent =
+    "Loading preview: " + track.name;
+
+
+  preview.play()
+
+    .then(() => {
+
+      button.textContent = "Ⅱ Stop Preview";
+
+      status.textContent =
+        "Now previewing: " + track.name;
+
+    })
+
+    .catch(() => {
+
+      button.textContent = "▶ Preview Music";
+
+      status.textContent =
+        "Couldn't play this track. Check that the MP3 exists in the music folder.";
+
+    });
+
+
+  preview.onended = function() {
+
+    button.textContent = "▶ Preview Music";
+
+    status.textContent = "Preview finished.";
+
+  };
+
+}
+
+
+// Load the initial message and music choices.
+
+updateMessageChoices();
+updateMusicChoices();
+
+
+/* =====================================
+   10. CREATE PERSONAL SURPRISE LINKS
 ===================================== */
 
 let generatedLink = "";
@@ -910,31 +1273,67 @@ function createLink() {
   const choice =
     document.getElementById("messageChoice").value;
 
+  const selectedMusic =
+    document.getElementById("musicChoice").value;
+
+
   if (!name) {
+
     alert("Please enter the recipient's name.");
+
     return;
   }
+
 
   if (
     photo &&
     !/^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(photo)
   ) {
+
     alert("Enter a valid photo filename, e.g. jane.png");
+
     return;
   }
 
+
+  // Determine which message to use.
+
   const number = choice === "random"
-    ? Math.floor(Math.random() * messages[selectedCategory].length)
+
+    ? Math.floor(
+        Math.random() * messages[selectedCategory].length
+      )
+
     : Number(choice);
+
 
   if (
     !Number.isInteger(number) ||
     number < 0 ||
     number >= messages[selectedCategory].length
   ) {
+
     alert("Please select a valid message.");
+
     return;
   }
+
+
+  // Confirm that the selected music exists in the category.
+
+  const musicExists = musicLibrary[selectedCategory].some(
+    track => track.id === selectedMusic
+  );
+
+  if (!musicExists) {
+
+    alert("Please select a valid music track.");
+
+    return;
+  }
+
+
+  // Build the personalised link.
 
   const url = new URL(window.location.href);
 
@@ -942,32 +1341,54 @@ function createLink() {
   url.hash = "";
 
   url.searchParams.set("c", selectedCategory);
+
   url.searchParams.set("s", number);
+
   url.searchParams.set("to", name);
 
+  // Store the selected music in the link.
+
+  url.searchParams.set("m", selectedMusic);
+
+
   if (sender) {
+
     url.searchParams.set("from", sender);
+
   }
+
 
   if (photo) {
+
     url.searchParams.set("p", photo);
+
   }
 
+
+  // Stop any preview before generating the link.
+
+  stopMusicPreview();
+
+
   generatedLink = url.toString();
+
 
   document.getElementById("result").textContent =
     generatedLink;
 
+
   document.getElementById("copy")
     .classList.remove("hidden");
+
 
   document.getElementById("whatsapp")
     .classList.remove("hidden");
 
 }
 
+
 /* =====================================
-   10. COPY AND SHARE
+   11. COPY AND SHARE
 ===================================== */
 
 async function copyLink() {
@@ -988,6 +1409,7 @@ async function copyLink() {
 
 }
 
+
 function shareWhatsApp() {
 
   if (!generatedLink) return;
@@ -1005,30 +1427,42 @@ function shareWhatsApp() {
 
 }
 
+
 /* =====================================
-   11. REVEAL MESSAGE AND PLAY MUSIC
+   12. REVEAL MESSAGE AND PLAY MUSIC
 ===================================== */
 
 function revealMessage() {
 
   if (!hasValidLink) return;
 
-  // Prepare the personal message.
+
+  // Display the personal message.
+
   document.getElementById("message").textContent =
     messages[category][messageNumber];
+
+
+  // Display the sender's signature.
 
   document.getElementById("signature").textContent =
     "With love, " + (senderName || "Patrick") + " ❤️";
 
+
   // Slide the translucent message panel over the photo.
+
   document.getElementById("messageOverlay")
     .classList.add("show");
 
+
   // Hide the opening button.
+
   document.getElementById("reveal")
     .classList.add("hidden");
 
-  // Start the category-specific music after the user's tap.
+
+  // Start music after the recipient taps the button.
+
   const music =
     document.getElementById("backgroundMusic");
 
@@ -1037,18 +1471,26 @@ function revealMessage() {
 
   musicButton.classList.remove("hidden");
 
+
   music.play()
+
     .then(() => {
+
       musicButton.textContent = "♫ Pause Music";
+
     })
+
     .catch(() => {
+
       musicButton.textContent = "♫ Play Music";
+
     });
 
 }
 
+
 /* =====================================
-   12. MUSIC CONTROL
+   13. MUSIC CONTROL
 ===================================== */
 
 function toggleMusic() {
@@ -1059,14 +1501,21 @@ function toggleMusic() {
   const musicButton =
     document.getElementById("musicControl");
 
+
   if (music.paused) {
 
     music.play()
+
       .then(() => {
+
         musicButton.textContent = "♫ Pause Music";
+
       })
+
       .catch(() => {
+
         musicButton.textContent = "♫ Play Music";
+
       });
 
   } else {
