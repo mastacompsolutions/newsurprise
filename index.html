@@ -129,7 +129,7 @@ button.secondary {
   font-size: 17px;
 }
 
-/* MUSIC LIBRARY PICKER */
+/* MUSIC FILE AND START-TIME FIELDS */
 
 .music-section {
   margin: 18px 0 12px;
@@ -153,69 +153,6 @@ button.secondary {
   font: 12px/1.5 Arial, sans-serif;
 }
 
-.music-list {
-  display: grid;
-  gap: 9px;
-  max-height: 310px;
-  overflow-y: auto;
-  padding: 2px;
-}
-
-.music-track {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px;
-  border: 1px solid rgba(230, 213, 183, .25);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, .06);
-}
-
-.music-track.selected {
-  border: 2px solid #e6c681;
-  background: rgba(198, 167, 106, .19);
-}
-
-.music-track-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.music-track-name {
-  color: #fff8ee;
-  font: bold 13px Arial, sans-serif;
-}
-
-.music-track-mood {
-  margin-top: 4px;
-  color: #c9c2b4;
-  font: 11px Arial, sans-serif;
-}
-
-.music-track button {
-  width: auto;
-  min-width: 62px;
-  margin: 0;
-  padding: 9px 10px;
-  font-size: 11px;
-}
-
-.music-track button.preview-track {
-  background: #fffaf2;
-  color: #26382e;
-}
-
-.music-track button.choose-track {
-  background: #c6a76a;
-  color: #18352c;
-}
-
-.music-selected-note {
-  margin: 12px 0 0;
-  color: #f0d7a2;
-  font: 12px/1.5 Arial, sans-serif;
-}
-
 .music-start-label {
   display: block;
   margin-top: 14px;
@@ -227,11 +164,6 @@ button.secondary {
   margin: 5px 0 0;
   color: #c9c2b4;
   font: 11px/1.5 Arial, sans-serif;
-}
-
-@media (max-width: 380px) {
-  .music-track { flex-wrap: wrap; }
-  .music-track-info { flex-basis: 100%; }
 }
 
 .error {
@@ -532,23 +464,26 @@ A new year. A fresh chapter. And a message just for you.
   </select>
 
   <div class="music-section">
-    <h3 class="music-heading">Choose Background Music 🎵</h3>
-    <p class="music-help">Preview any song, then tap “Choose” to attach it to this recipient's link. Your choice is not limited by the message category.</p>
-    <div id="musicLibraryList" class="music-list"></div>
-    <p id="selectedMusicNote" class="music-selected-note" aria-live="polite"></p>
+    <h3 class="music-heading">Background Music 🎵</h3>
+    <p class="music-help">Type the exact MP3 filename, just as you do for the photo. Example: discover.mp3. Keep the music file in the same main folder as index.html.</p>
+    <input
+      id="musicFile"
+      type="text"
+      placeholder="Music filename (e.g. discover.mp3)"
+      autocomplete="off"
+    >
     <label class="music-start-label" for="musicStartTime">Start music at (MM:SS)</label>
     <input
       id="musicStartTime"
       type="text"
       inputmode="numeric"
       maxlength="5"
-      pattern="[0-9]{1,3}:[0-5][0-9]"
+      pattern="[0-9]{1,2}:[0-5][0-9]"
       placeholder="00:00"
       value="00:00"
       aria-describedby="musicStartHelp"
     >
-    <p id="musicStartHelp" class="music-start-help">Example: enter 01:15 to begin one minute and fifteen seconds into the song. This applies to the selected track.</p>
-    <audio id="musicPreview" preload="metadata"></audio>
+    <p id="musicStartHelp" class="music-start-help">Example: enter 01:15 to begin one minute and fifteen seconds into the song.</p>
   </div>
 
   <input
@@ -672,23 +607,10 @@ A new year. A fresh chapter. And a message just for you.
 const CREATOR_KEY = "mash..";
 
 /* =====================================
-   2. MUSIC LIBRARY
+   2. LEGACY MUSIC LINKS
 ===================================== */
 
-// These six MP3 files are in the SAME main directory as index.html and the photos.
-// Add additional real filenames here if you have more tracks.
-// Any track can be selected for any recipient, regardless of message category.
-
-const musicLibrary = [
-  { id: "original-love", name: "Love Music", file: "love-music.mp3", mood: "love-music.mp3" },
-  { id: "original-mum", name: "Mum Music", file: "mum-music.mp3", mood: "mum-music.mp3" },
-  { id: "original-family", name: "Family Music", file: "family-music.mp3", mood: "family-music.mp3" },
-  { id: "original-friend", name: "Friendship Music", file: "friend-music.mp3", mood: "friend-music.mp3" },
-  { id: "original-thanks", name: "Appreciation Music", file: "thanks-music.mp3", mood: "thanks-music.mp3" },
-  { id: "original-general", name: "General Music", file: "general-music.mp3", mood: "general-music.mp3" }
-];
-
-// Keep the original category tracks working for personalised links created earlier.
+// Retained only so older category-based links continue to work.
 const legacyMusicTracks = {
   love: "love-music.mp3",
   mum: "mum-music.mp3",
@@ -698,7 +620,6 @@ const legacyMusicTracks = {
   general: "general-music.mp3"
 };
 
-let selectedMusicId = "original-love";
 let generatedLink = "";
 
 /* =====================================
@@ -909,7 +830,8 @@ const validPhoto =
 
 const validMusic =
   !selectedMusicFromLink ||
-  musicLibrary.some(track => track.id === selectedMusicFromLink);
+  /^[a-zA-Z0-9_-]+\.mp3$/i.test(selectedMusicFromLink) ||
+  ["original-love", "original-mum", "original-family", "original-friend", "original-thanks", "original-general"].includes(selectedMusicFromLink);
 
 const validStartTime =
   startTimeFromLink === null ||
@@ -959,8 +881,17 @@ if (hasValidLink) {
   // Use the exact song selected by the creator. Older links without "m"
   // continue using their original category-specific music file.
   const music = document.getElementById("backgroundMusic");
-  const linkedTrack = musicLibrary.find(track => track.id === selectedMusicFromLink);
-  music.src = linkedTrack ? linkedTrack.file : (legacyMusicTracks[category] || legacyMusicTracks.general);
+  const oldLinkMusic = {
+    "original-love": "love-music.mp3",
+    "original-mum": "mum-music.mp3",
+    "original-family": "family-music.mp3",
+    "original-friend": "friend-music.mp3",
+    "original-thanks": "thanks-music.mp3",
+    "original-general": "general-music.mp3"
+  };
+  music.src = selectedMusicFromLink
+    ? (oldLinkMusic[selectedMusicFromLink] || selectedMusicFromLink)
+    : (legacyMusicTracks[category] || legacyMusicTracks.general);
 
   // Seek to the creator's chosen starting point once the track duration is known.
   music.addEventListener("loadedmetadata", function() {
@@ -1050,62 +981,8 @@ function updateMessageChoices() {
 updateMessageChoices();
 
 /* =====================================
-   9. MUSIC LIBRARY: PREVIEW & SELECT
+   9. MUSIC START-TIME INPUT
 ===================================== */
-
-function renderMusicLibrary() {
-  const list = document.getElementById("musicLibraryList");
-  if (!list) return;
-
-  list.innerHTML = "";
-
-  musicLibrary.forEach(track => {
-    const row = document.createElement("div");
-    row.className = "music-track" + (track.id === selectedMusicId ? " selected" : "");
-
-    const info = document.createElement("div");
-    info.className = "music-track-info";
-
-    const name = document.createElement("div");
-    name.className = "music-track-name";
-    name.textContent = track.name;
-
-    const mood = document.createElement("div");
-    mood.className = "music-track-mood";
-    mood.textContent = "File: " + track.file;
-
-    info.appendChild(name);
-    info.appendChild(mood);
-
-    const previewButton = document.createElement("button");
-    previewButton.type = "button";
-    previewButton.className = "preview-track";
-    previewButton.textContent = "▶ Preview";
-    previewButton.addEventListener("click", () => previewMusic(track));
-
-    const chooseButton = document.createElement("button");
-    chooseButton.type = "button";
-    chooseButton.className = "choose-track";
-    chooseButton.textContent = track.id === selectedMusicId ? "✓ Selected" : "Choose";
-    chooseButton.addEventListener("click", () => chooseMusic(track.id));
-
-    row.appendChild(info);
-    row.appendChild(previewButton);
-    row.appendChild(chooseButton);
-    list.appendChild(row);
-  });
-
-  const chosen = musicLibrary.find(track => track.id === selectedMusicId);
-  document.getElementById("selectedMusicNote").textContent =
-    chosen ? "Selected for this recipient: " + chosen.name : "No song selected.";
-}
-
-function chooseMusic(trackId) {
-  if (!musicLibrary.some(track => track.id === trackId)) return;
-  selectedMusicId = trackId;
-  stopMusicPreview();
-  renderMusicLibrary();
-}
 
 function parseMusicStartTime() {
   const field = document.getElementById("musicStartTime");
@@ -1120,51 +997,6 @@ function parseMusicStartTime() {
 
   return (Number(match[1]) * 60) + Number(match[2]);
 }
-
-function previewMusic(track) {
-  const preview = document.getElementById("musicPreview");
-  if (!preview || !track) return;
-
-  const startSeconds = parseMusicStartTime();
-  if (startSeconds === null) return;
-
-  if (preview.src && preview.src.endsWith(track.file) && !preview.paused) {
-    preview.pause();
-    return;
-  }
-
-  preview.pause();
-  preview.src = track.file;
-  preview.load();
-
-  const startPreview = function() {
-    if (startSeconds >= preview.duration) {
-      alert("The starting point is longer than this track. Choose an earlier time.");
-      preview.currentTime = 0;
-      return;
-    }
-
-    preview.currentTime = startSeconds;
-    preview.play().catch(() => {
-      alert("This preview could not play. Check that " + track.file + " exists in the same main directory as index.html.");
-    });
-  };
-
-  if (preview.readyState >= 1) {
-    startPreview();
-  } else {
-    preview.addEventListener("loadedmetadata", startPreview, { once: true });
-  }
-}
-
-function stopMusicPreview() {
-  const preview = document.getElementById("musicPreview");
-  if (!preview) return;
-  preview.pause();
-  preview.currentTime = 0;
-}
-
-renderMusicLibrary();
 
 /* =====================================
    10. CREATE PERSONAL SURPRISE LINKS
@@ -1184,6 +1016,9 @@ function createLink() {
   const photo =
     document.getElementById("photoFile").value.trim();
 
+  const musicFile =
+    document.getElementById("musicFile").value.trim();
+
   const choice =
     document.getElementById("messageChoice").value;
 
@@ -1197,6 +1032,14 @@ function createLink() {
     !/^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(photo)
   ) {
     alert("Enter a valid photo filename, e.g. jane.png");
+    return;
+  }
+
+  if (
+    musicFile &&
+    !/^[a-zA-Z0-9_-]+\.mp3$/i.test(musicFile)
+  ) {
+    alert("Enter a valid MP3 filename, e.g. discover.mp3");
     return;
   }
 
@@ -1230,16 +1073,12 @@ function createLink() {
     url.searchParams.set("p", photo);
   }
 
-  if (!musicLibrary.some(track => track.id === selectedMusicId)) {
-    alert("Please choose a music track.");
-    return;
-  }
-
   const startSeconds = parseMusicStartTime();
   if (startSeconds === null) return;
 
-  stopMusicPreview();
-  url.searchParams.set("m", selectedMusicId);
+  if (musicFile) {
+    url.searchParams.set("m", musicFile);
+  }
   url.searchParams.set("t", String(startSeconds));
 
   generatedLink = url.toString();
