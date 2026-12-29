@@ -216,6 +216,19 @@ button.secondary {
   font: 12px/1.5 Arial, sans-serif;
 }
 
+.music-start-label {
+  display: block;
+  margin-top: 14px;
+  color: #f0d7a2;
+  font: bold 12px Arial, sans-serif;
+}
+
+.music-start-help {
+  margin: 5px 0 0;
+  color: #c9c2b4;
+  font: 11px/1.5 Arial, sans-serif;
+}
+
 @media (max-width: 380px) {
   .music-track { flex-wrap: wrap; }
   .music-track-info { flex-basis: 100%; }
@@ -523,7 +536,19 @@ A new year. A fresh chapter. And a message just for you.
     <p class="music-help">Preview any song, then tap “Choose” to attach it to this recipient's link. Your choice is not limited by the message category.</p>
     <div id="musicLibraryList" class="music-list"></div>
     <p id="selectedMusicNote" class="music-selected-note" aria-live="polite"></p>
-    <audio id="musicPreview" preload="none"></audio>
+    <label class="music-start-label" for="musicStartTime">Start music at (MM:SS)</label>
+    <input
+      id="musicStartTime"
+      type="text"
+      inputmode="numeric"
+      maxlength="5"
+      pattern="[0-9]{1,3}:[0-5][0-9]"
+      placeholder="00:00"
+      value="00:00"
+      aria-describedby="musicStartHelp"
+    >
+    <p id="musicStartHelp" class="music-start-help">Example: enter 01:15 to begin one minute and fifteen seconds into the song. This applies to the selected track.</p>
+    <audio id="musicPreview" preload="metadata"></audio>
   </div>
 
   <input
@@ -650,32 +675,17 @@ const CREATOR_KEY = "mash..";
    2. MUSIC LIBRARY
 ===================================== */
 
-// Add your MP3 files inside the "music" folder using these exact filenames.
-// You can choose ANY track for ANY recipient, regardless of message category.
+// These six MP3 files are in the SAME main directory as index.html and the photos.
+// Add additional real filenames here if you have more tracks.
+// Any track can be selected for any recipient, regardless of message category.
 
 const musicLibrary = [
-  { id: "original-love", name: "Original Love Music", file: "love-music.mp3", mood: "Original track" },
-  { id: "original-mum", name: "Original Mum Music", file: "mum-music.mp3", mood: "Original track" },
-  { id: "original-family", name: "Original Family Music", file: "family-music.mp3", mood: "Original track" },
-  { id: "original-friend", name: "Original Friendship Music", file: "friend-music.mp3", mood: "Original track" },
-  { id: "original-thanks", name: "Original Appreciation Music", file: "thanks-music.mp3", mood: "Original track" },
-  { id: "original-general", name: "Original General Music", file: "general-music.mp3", mood: "Original track" },
-  { id: "love-1", name: "Love Song 1", file: "music/love-1.mp3", mood: "Love" },
-  { id: "love-2", name: "Love Song 2", file: "music/love-2.mp3", mood: "Love" },
-  { id: "love-3", name: "Love Song 3", file: "music/love-3.mp3", mood: "Love" },
-  { id: "mum-1", name: "Warm & Caring 1", file: "music/mum-1.mp3", mood: "Warm" },
-  { id: "mum-2", name: "Warm & Caring 2", file: "music/mum-2.mp3", mood: "Warm" },
-  { id: "mum-3", name: "Warm & Caring 3", file: "music/mum-3.mp3", mood: "Warm" },
-  { id: "family-1", name: "Family Moments 1", file: "music/family-1.mp3", mood: "Family" },
-  { id: "family-2", name: "Family Moments 2", file: "music/family-2.mp3", mood: "Family" },
-  { id: "family-3", name: "Family Moments 3", file: "music/family-3.mp3", mood: "Family" },
-  { id: "friend-1", name: "Good Vibes 1", file: "music/friend-1.mp3", mood: "Upbeat" },
-  { id: "friend-2", name: "Good Vibes 2", file: "music/friend-2.mp3", mood: "Upbeat" },
-  { id: "thanks-1", name: "Gentle Thanks 1", file: "music/thanks-1.mp3", mood: "Gentle" },
-  { id: "thanks-2", name: "Gentle Thanks 2", file: "music/thanks-2.mp3", mood: "Gentle" },
-  { id: "general-1", name: "New Beginnings 1", file: "music/general-1.mp3", mood: "Feel-good" },
-  { id: "general-2", name: "New Beginnings 2", file: "music/general-2.mp3", mood: "Feel-good" },
-  { id: "general-3", name: "New Beginnings 3", file: "music/general-3.mp3", mood: "Feel-good" }
+  { id: "original-love", name: "Love Music", file: "love-music.mp3", mood: "love-music.mp3" },
+  { id: "original-mum", name: "Mum Music", file: "mum-music.mp3", mood: "mum-music.mp3" },
+  { id: "original-family", name: "Family Music", file: "family-music.mp3", mood: "family-music.mp3" },
+  { id: "original-friend", name: "Friendship Music", file: "friend-music.mp3", mood: "friend-music.mp3" },
+  { id: "original-thanks", name: "Appreciation Music", file: "thanks-music.mp3", mood: "thanks-music.mp3" },
+  { id: "original-general", name: "General Music", file: "general-music.mp3", mood: "general-music.mp3" }
 ];
 
 // Keep the original category tracks working for personalised links created earlier.
@@ -890,6 +900,8 @@ const senderName = params.get("from");
 const messageNumber = Number(params.get("s"));
 const personalPhoto = params.get("p");
 const selectedMusicFromLink = params.get("m");
+const startTimeFromLink = params.get("t");
+const startSecondsFromLink = startTimeFromLink === null ? 0 : Number(startTimeFromLink);
 
 const validPhoto =
   !personalPhoto ||
@@ -899,6 +911,10 @@ const validMusic =
   !selectedMusicFromLink ||
   musicLibrary.some(track => track.id === selectedMusicFromLink);
 
+const validStartTime =
+  startTimeFromLink === null ||
+  (Number.isFinite(startSecondsFromLink) && startSecondsFromLink >= 0);
+
 const hasValidLink =
   Boolean(recipientName) &&
   Object.prototype.hasOwnProperty.call(messages, category) &&
@@ -906,7 +922,8 @@ const hasValidLink =
   messageNumber >= 0 &&
   messageNumber < messages[category].length &&
   validPhoto &&
-  validMusic;
+  validMusic &&
+  validStartTime;
 
 /* =====================================
    6. SHOW THE CORRECT PAGE
@@ -944,6 +961,13 @@ if (hasValidLink) {
   const music = document.getElementById("backgroundMusic");
   const linkedTrack = musicLibrary.find(track => track.id === selectedMusicFromLink);
   music.src = linkedTrack ? linkedTrack.file : (legacyMusicTracks[category] || legacyMusicTracks.general);
+
+  // Seek to the creator's chosen starting point once the track duration is known.
+  music.addEventListener("loadedmetadata", function() {
+    const requestedStart = startTimeFromLink === null ? 0 : startSecondsFromLink;
+    music.currentTime = requestedStart < music.duration ? requestedStart : 0;
+  }, { once: true });
+
   music.load();
 
 } else if (window.location.search) {
@@ -1048,7 +1072,7 @@ function renderMusicLibrary() {
 
     const mood = document.createElement("div");
     mood.className = "music-track-mood";
-    mood.textContent = track.mood;
+    mood.textContent = "File: " + track.file;
 
     info.appendChild(name);
     info.appendChild(mood);
@@ -1083,22 +1107,54 @@ function chooseMusic(trackId) {
   renderMusicLibrary();
 }
 
+function parseMusicStartTime() {
+  const field = document.getElementById("musicStartTime");
+  const value = field.value.trim() || "00:00";
+  const match = value.match(/^(\d{1,2}):([0-5]\d)$/);
+
+  if (!match) {
+    alert("Enter the starting point as minutes:seconds, for example 01:15.");
+    field.focus();
+    return null;
+  }
+
+  return (Number(match[1]) * 60) + Number(match[2]);
+}
+
 function previewMusic(track) {
   const preview = document.getElementById("musicPreview");
   if (!preview || !track) return;
 
+  const startSeconds = parseMusicStartTime();
+  if (startSeconds === null) return;
+
   if (preview.src && preview.src.endsWith(track.file) && !preview.paused) {
     preview.pause();
-    preview.currentTime = 0;
     return;
   }
 
   preview.pause();
   preview.src = track.file;
   preview.load();
-  preview.play().catch(() => {
-    alert("This preview could not play. Check that " + track.file + " exists in your music folder.");
-  });
+
+  const startPreview = function() {
+    if (startSeconds >= preview.duration) {
+      alert("The starting point is longer than this track. Choose an earlier time.");
+      preview.currentTime = 0;
+      return;
+    }
+
+    preview.currentTime = startSeconds;
+    preview.play().catch(() => {
+      alert("This preview could not play. Check that " + track.file + " exists in the same main directory as index.html.");
+    });
+  };
+
+  if (preview.readyState >= 1) {
+    startPreview();
+  } else {
+    preview.addEventListener("loadedmetadata", startPreview, { once: true });
+  }
 }
 
 function stopMusicPreview() {
@@ -1179,8 +1235,12 @@ function createLink() {
     return;
   }
 
+  const startSeconds = parseMusicStartTime();
+  if (startSeconds === null) return;
+
   stopMusicPreview();
   url.searchParams.set("m", selectedMusicId);
+  url.searchParams.set("t", String(startSeconds));
 
   generatedLink = url.toString();
 
@@ -1257,7 +1317,7 @@ function revealMessage() {
   document.getElementById("reveal")
     .classList.add("hidden");
 
-  // Start the category-specific music after the user's tap.
+  // Start the selected music from the chosen starting point after the user's tap.
   const music =
     document.getElementById("backgroundMusic");
 
