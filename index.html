@@ -695,14 +695,16 @@
         <div class="music-section">
           <h3 class="music-heading">Background Music 🎵</h3>
           <p class="music-help">
-            Type the exact MP3 filename. Example: discover.mp3.
+            Choose a song from the list, or leave it blank to use new-year.mp3.
           </p>
           <input
             id="musicFile"
             type="text"
-            placeholder="Music filename (e.g. discover.mp3)"
+            list="musicOptions"
+            placeholder="Search or choose a song (optional)"
             autocomplete="off"
           />
+          <datalist id="musicOptions"></datalist>
           <label class="music-start-label" for="musicStartTime"
             >Start music at (MM:SS)</label
           >
@@ -722,7 +724,15 @@
           </p>
         </div>
 
-        <input id="photoFile" placeholder="Photo filename (e.g. jane.png)" />
+        <label class="music-start-label" for="photoFile">Recipient photo (optional)</label>
+        <input
+          id="photoFile"
+          type="text"
+          list="photoOptions"
+          placeholder="Search or choose a photo"
+          autocomplete="off"
+        />
+        <datalist id="photoOptions"></datalist>
 
         <input id="sender" placeholder="Your name (optional)" />
 
@@ -842,6 +852,47 @@
       };
 
       let generatedLink = "";
+
+      // These lists are loaded from JSON files in the same folder as index.html.
+      // Add new filenames to those JSON files whenever you upload new media.
+      let availableMusicFiles = [];
+      let availablePhotoFiles = [];
+
+      async function loadMediaOptions() {
+        try {
+          const [musicResponse, photoResponse] = await Promise.all([
+            fetch("music-list.json"),
+            fetch("photos-list.json"),
+          ]);
+
+          if (!musicResponse.ok || !photoResponse.ok) {
+            throw new Error("Could not load media filename lists.");
+          }
+
+          const [musicFiles, photoFiles] = await Promise.all([
+            musicResponse.json(),
+            photoResponse.json(),
+          ]);
+
+          availableMusicFiles = Array.isArray(musicFiles) ? musicFiles : [];
+          availablePhotoFiles = Array.isArray(photoFiles) ? photoFiles : [];
+
+          const musicOptions = document.getElementById("musicOptions");
+          const photoOptions = document.getElementById("photoOptions");
+
+          availableMusicFiles.forEach((file) => {
+            musicOptions.appendChild(new Option(file, file));
+          });
+
+          availablePhotoFiles.forEach((file) => {
+            photoOptions.appendChild(new Option(file, file));
+          });
+        } catch (error) {
+          console.error("Media lists could not be loaded:", error);
+        }
+      }
+
+      loadMediaOptions();
 
       /* =====================================
    3. NEW YEAR MESSAGES
@@ -1114,7 +1165,7 @@ Wishing you a beautiful 2027.`,
         };
         music.src = selectedMusicFromLink
           ? oldLinkMusic[selectedMusicFromLink] || selectedMusicFromLink
-          : legacyMusicTracks[category] || legacyMusicTracks.general;
+          : "new-year.mp3";
 
         // Seek to the creator's chosen starting point once the track duration is known.
         music.addEventListener(
@@ -1239,6 +1290,16 @@ Wishing you a beautiful 2027.`,
 
         if (musicFile && !/^[a-zA-Z0-9_-]+\.mp3$/i.test(musicFile)) {
           alert("Enter a valid MP3 filename, e.g. discover.mp3");
+          return;
+        }
+
+        if (photo && !availablePhotoFiles.includes(photo)) {
+          alert("Please choose a photo from the available list.");
+          return;
+        }
+
+        if (musicFile && !availableMusicFiles.includes(musicFile)) {
+          alert("Please choose a song from the available list.");
           return;
         }
 
