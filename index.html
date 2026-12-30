@@ -144,7 +144,42 @@
         font-size: 17px;
       }
 
-      /* MUSIC FILE AND START-TIME FIELDS */
+      /* SEARCHABLE MUSIC AND PHOTO PICKERS */
+
+      .file-picker-section {
+        margin: 18px 0 12px;
+        padding: 16px;
+        border: 1px solid rgba(198, 167, 106, 0.75);
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.16);
+        text-align: left;
+      }
+
+      .picker-heading {
+        margin: 0 0 5px;
+        color: #f0d7a2;
+        font-size: 18px;
+      }
+
+      .picker-help {
+        margin: 0 0 10px;
+        color: #e6d5b7;
+        font: 12px/1.5 Arial, sans-serif;
+      }
+
+      .picker-label {
+        display: block;
+        margin: 12px 0 5px;
+        color: #f0d7a2;
+        font: bold 12px Arial, sans-serif;
+      }
+
+      .picker-status {
+        min-height: 16px;
+        margin: 5px 0 0;
+        color: #c9c2b4;
+        font: 11px/1.5 Arial, sans-serif;
+      }
 
       .music-section {
         margin: 18px 0 12px;
@@ -692,19 +727,18 @@
           <option value="random">Choose randomly</option>
         </select>
 
-        <div class="music-section">
-          <h3 class="music-heading">Background Music 🎵</h3>
-          <p class="music-help">
-            Choose a song from the list, or leave it blank to use new-year.mp3.
+        <div class="file-picker-section">
+          <h3 class="picker-heading">Background Music 🎵</h3>
+          <p class="picker-help">
+            Search your uploaded songs, then choose one from the list. Leave the selection on the default song to use new-year.mp3.
           </p>
-          <input
-            id="musicFile"
-            type="text"
-            list="musicOptions"
-            placeholder="Search or choose a song (optional)"
-            autocomplete="off"
-          />
-          <datalist id="musicOptions"></datalist>
+          <label class="picker-label" for="musicSearch">Search songs</label>
+          <input id="musicSearch" type="search" placeholder="Search by song filename..." autocomplete="off" />
+          <label class="picker-label" for="musicFile">Choose a song</label>
+          <select id="musicFile">
+            <option value="">Default song — new-year.mp3</option>
+          </select>
+          <p id="musicListStatus" class="picker-status" aria-live="polite">Loading your music list...</p>
           <label class="music-start-label" for="musicStartTime"
             >Start music at (MM:SS)</label
           >
@@ -724,15 +758,19 @@
           </p>
         </div>
 
-        <label class="music-start-label" for="photoFile">Recipient photo (optional)</label>
-        <input
-          id="photoFile"
-          type="text"
-          list="photoOptions"
-          placeholder="Search or choose a photo"
-          autocomplete="off"
-        />
-        <datalist id="photoOptions"></datalist>
+        <div class="file-picker-section">
+          <h3 class="picker-heading">Recipient Photo 📷</h3>
+          <p class="picker-help">
+            Search your uploaded photos and choose the one to display. Leave it blank to use the category's default photo.
+          </p>
+          <label class="picker-label" for="photoSearch">Search photos</label>
+          <input id="photoSearch" type="search" placeholder="Search by photo filename..." autocomplete="off" />
+          <label class="picker-label" for="photoFile">Choose a photo</label>
+          <select id="photoFile">
+            <option value="">Use category default photo</option>
+          </select>
+          <p id="photoListStatus" class="picker-status" aria-live="polite">Loading your photo list...</p>
+        </div>
 
         <input id="sender" placeholder="Your name (optional)" />
 
@@ -852,47 +890,65 @@
       };
 
       let generatedLink = "";
-
-      // These lists are loaded from JSON files in the same folder as index.html.
-      // Add new filenames to those JSON files whenever you upload new media.
       let availableMusicFiles = [];
       let availablePhotoFiles = [];
 
-      async function loadMediaOptions() {
-        try {
-          const [musicResponse, photoResponse] = await Promise.all([
-            fetch("music-list.json"),
-            fetch("photos-list.json"),
-          ]);
+      // The browser cannot list files in a GitHub Pages folder. These two
+      // JSON manifests provide the exact filenames shown in the pickers.
+      async function loadAvailableFiles() {
+        const configs = [
+          { url: "music-list.json", selectId: "musicFile", searchId: "musicSearch", statusId: "musicListStatus", kind: "music" },
+          { url: "photos-list.json", selectId: "photoFile", searchId: "photoSearch", statusId: "photoListStatus", kind: "photo" },
+        ];
 
-          if (!musicResponse.ok || !photoResponse.ok) {
-            throw new Error("Could not load media filename lists.");
+        for (const config of configs) {
+          const select = document.getElementById(config.selectId);
+          const search = document.getElementById(config.searchId);
+          const status = document.getElementById(config.statusId);
+
+          try {
+            const response = await fetch(config.url, { cache: "no-store" });
+            if (!response.ok) throw new Error("List file not found");
+            const files = await response.json();
+            if (!Array.isArray(files)) throw new Error("List must be a JSON array");
+
+            const extensionPattern = config.kind === "music"
+              ? /^[a-zA-Z0-9_-]+\.mp3$/i
+              : /^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i;
+            const cleaned = [...new Set(files.filter(file => typeof file === "string" && extensionPattern.test(file)))].sort((a, b) => a.localeCompare(b));
+
+            if (config.kind === "music") availableMusicFiles = cleaned;
+            else availablePhotoFiles = cleaned;
+
+            const placeholder = config.kind === "music"
+              ? '<option value="">Default song — new-year.mp3</option>'
+              : '<option value="">Use category default photo</option>';
+            select.innerHTML = placeholder;
+            cleaned.forEach(file => select.add(new Option(file, file)));
+
+            status.textContent = cleaned.length
+              ? `${cleaned.length} ${config.kind === "music" ? "song" : "photo"}${cleaned.length === 1 ? "" : "s"} available. Search above or scroll the list.`
+              : `No ${config.kind === "music" ? "songs" : "photos"} listed yet. Add filenames to ${config.url}.`;
+
+            search.addEventListener("input", () => {
+              const query = search.value.trim().toLowerCase();
+              const selected = select.value;
+              [...select.options].forEach((option, index) => {
+                if (index === 0) { option.hidden = false; return; }
+                option.hidden = !option.value.toLowerCase().includes(query);
+              });
+              if (selected && !cleaned.some(file => file === selected && file.toLowerCase().includes(query))) {
+                select.value = "";
+              }
+            });
+          } catch (error) {
+            status.textContent = `Could not load ${config.url}. Check that it is uploaded beside index.html.`;
+            console.error(`Could not load ${config.url}:`, error);
           }
-
-          const [musicFiles, photoFiles] = await Promise.all([
-            musicResponse.json(),
-            photoResponse.json(),
-          ]);
-
-          availableMusicFiles = Array.isArray(musicFiles) ? musicFiles : [];
-          availablePhotoFiles = Array.isArray(photoFiles) ? photoFiles : [];
-
-          const musicOptions = document.getElementById("musicOptions");
-          const photoOptions = document.getElementById("photoOptions");
-
-          availableMusicFiles.forEach((file) => {
-            musicOptions.appendChild(new Option(file, file));
-          });
-
-          availablePhotoFiles.forEach((file) => {
-            photoOptions.appendChild(new Option(file, file));
-          });
-        } catch (error) {
-          console.error("Media lists could not be loaded:", error);
         }
       }
 
-      loadMediaOptions();
+      loadAvailableFiles();
 
       /* =====================================
    3. NEW YEAR MESSAGES
@@ -1283,23 +1339,13 @@ Wishing you a beautiful 2027.`,
           return;
         }
 
-        if (photo && !/^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(photo)) {
-          alert("Enter a valid photo filename, e.g. jane.png");
-          return;
-        }
-
-        if (musicFile && !/^[a-zA-Z0-9_-]+\.mp3$/i.test(musicFile)) {
-          alert("Enter a valid MP3 filename, e.g. discover.mp3");
-          return;
-        }
-
         if (photo && !availablePhotoFiles.includes(photo)) {
-          alert("Please choose a photo from the available list.");
+          alert("Please choose a photo from the available photo list.");
           return;
         }
 
         if (musicFile && !availableMusicFiles.includes(musicFile)) {
-          alert("Please choose a song from the available list.");
+          alert("Please choose a song from the available music list.");
           return;
         }
 
