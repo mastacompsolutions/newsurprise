@@ -164,21 +164,27 @@
       .picker-help {
         margin: 0 0 10px;
         color: #e6d5b7;
-        font: 12px/1.5 Arial, sans-serif;
+        font:
+          12px/1.5 Arial,
+          sans-serif;
       }
 
       .picker-label {
         display: block;
         margin: 12px 0 5px;
         color: #f0d7a2;
-        font: bold 12px Arial, sans-serif;
+        font:
+          bold 12px Arial,
+          sans-serif;
       }
 
       .picker-status {
         min-height: 16px;
         margin: 5px 0 0;
         color: #c9c2b4;
-        font: 11px/1.5 Arial, sans-serif;
+        font:
+          11px/1.5 Arial,
+          sans-serif;
       }
 
       .music-section {
@@ -383,7 +389,7 @@
         padding: 65px 25px 35px;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
         background: rgba(18, 45, 36, 0.48);
         border: 1px solid rgba(230, 213, 183, 0.25);
@@ -407,12 +413,20 @@
       .message-panel .message {
         width: 100%;
         max-width: 580px;
+        flex: 0 0 auto;
         white-space: pre-line;
+        overflow-wrap: anywhere;
         text-align: center;
         line-height: 2;
         font-size: 17px;
         margin: 0 auto;
         animation: fadeUp 1.2s 1s both;
+      }
+
+      .message-panel > .panel-symbol,
+      .message-panel > h2,
+      .message-panel > .signature {
+        flex-shrink: 0;
       }
 
       .message-panel .signature {
@@ -730,15 +744,23 @@
         <div class="file-picker-section">
           <h3 class="picker-heading">Background Music 🎵</h3>
           <p class="picker-help">
-            Search your uploaded songs, then choose one from the list. Leave the selection on the default song to use new-year.mp3.
+            Search your uploaded songs, then choose one from the list. Leave the
+            selection on the default song to use new-year.mp3.
           </p>
           <label class="picker-label" for="musicSearch">Search songs</label>
-          <input id="musicSearch" type="search" placeholder="Search by song filename..." autocomplete="off" />
+          <input
+            id="musicSearch"
+            type="search"
+            placeholder="Search by song filename..."
+            autocomplete="off"
+          />
           <label class="picker-label" for="musicFile">Choose a song</label>
           <select id="musicFile">
             <option value="">Default song — new-year.mp3</option>
           </select>
-          <p id="musicListStatus" class="picker-status" aria-live="polite">Loading your music list...</p>
+          <p id="musicListStatus" class="picker-status" aria-live="polite">
+            Loading your music list...
+          </p>
           <label class="music-start-label" for="musicStartTime"
             >Start music at (MM:SS)</label
           >
@@ -761,15 +783,23 @@
         <div class="file-picker-section">
           <h3 class="picker-heading">Recipient Photo 📷</h3>
           <p class="picker-help">
-            Search your uploaded photos and choose the one to display. Leave it blank to use the category's default photo.
+            Search your uploaded photos and choose the one to display. Leave it
+            blank to use the category's default photo.
           </p>
           <label class="picker-label" for="photoSearch">Search photos</label>
-          <input id="photoSearch" type="search" placeholder="Search by photo filename..." autocomplete="off" />
+          <input
+            id="photoSearch"
+            type="search"
+            placeholder="Search by photo filename..."
+            autocomplete="off"
+          />
           <label class="picker-label" for="photoFile">Choose a photo</label>
           <select id="photoFile">
             <option value="">Use category default photo</option>
           </select>
-          <p id="photoListStatus" class="picker-status" aria-live="polite">Loading your photo list...</p>
+          <p id="photoListStatus" class="picker-status" aria-live="polite">
+            Loading your photo list...
+          </p>
         </div>
 
         <input id="sender" placeholder="Your name (optional)" />
@@ -897,8 +927,20 @@
       // JSON manifests provide the exact filenames shown in the pickers.
       async function loadAvailableFiles() {
         const configs = [
-          { url: "music-list.json", selectId: "musicFile", searchId: "musicSearch", statusId: "musicListStatus", kind: "music" },
-          { url: "photos-list.json", selectId: "photoFile", searchId: "photoSearch", statusId: "photoListStatus", kind: "photo" },
+          {
+            url: "music-list.json",
+            selectId: "musicFile",
+            searchId: "musicSearch",
+            statusId: "musicListStatus",
+            kind: "music",
+          },
+          {
+            url: "photos-list.json",
+            selectId: "photoFile",
+            searchId: "photoSearch",
+            statusId: "photoListStatus",
+            kind: "photo",
+          },
         ];
 
         for (const config of configs) {
@@ -910,21 +952,31 @@
             const response = await fetch(config.url, { cache: "no-store" });
             if (!response.ok) throw new Error("List file not found");
             const files = await response.json();
-            if (!Array.isArray(files)) throw new Error("List must be a JSON array");
+            if (!Array.isArray(files))
+              throw new Error("List must be a JSON array");
 
-            const extensionPattern = config.kind === "music"
-              ? /^[a-zA-Z0-9_-]+\.mp3$/i
-              : /^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i;
-            const cleaned = [...new Set(files.filter(file => typeof file === "string" && extensionPattern.test(file)))].sort((a, b) => a.localeCompare(b));
+            const extensionPattern =
+              config.kind === "music"
+                ? /^[a-zA-Z0-9_-]+\.mp3$/i
+                : /^[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i;
+            const cleaned = [
+              ...new Set(
+                files.filter(
+                  (file) =>
+                    typeof file === "string" && extensionPattern.test(file),
+                ),
+              ),
+            ].sort((a, b) => a.localeCompare(b));
 
             if (config.kind === "music") availableMusicFiles = cleaned;
             else availablePhotoFiles = cleaned;
 
-            const placeholder = config.kind === "music"
-              ? '<option value="">Default song — new-year.mp3</option>'
-              : '<option value="">Use category default photo</option>';
+            const placeholder =
+              config.kind === "music"
+                ? '<option value="">Default song — new-year.mp3</option>'
+                : '<option value="">Use category default photo</option>';
             select.innerHTML = placeholder;
-            cleaned.forEach(file => select.add(new Option(file, file)));
+            cleaned.forEach((file) => select.add(new Option(file, file)));
 
             status.textContent = cleaned.length
               ? `${cleaned.length} ${config.kind === "music" ? "song" : "photo"}${cleaned.length === 1 ? "" : "s"} available. Search above or scroll the list.`
@@ -934,10 +986,19 @@
               const query = search.value.trim().toLowerCase();
               const selected = select.value;
               [...select.options].forEach((option, index) => {
-                if (index === 0) { option.hidden = false; return; }
+                if (index === 0) {
+                  option.hidden = false;
+                  return;
+                }
                 option.hidden = !option.value.toLowerCase().includes(query);
               });
-              if (selected && !cleaned.some(file => file === selected && file.toLowerCase().includes(query))) {
+              if (
+                selected &&
+                !cleaned.some(
+                  (file) =>
+                    file === selected && file.toLowerCase().includes(query),
+                )
+              ) {
                 select.value = "";
               }
             });
@@ -1083,6 +1144,48 @@ Thank you for being someone worth appreciating. Your kindness and goodness do no
 May this year bring you beautiful opportunities, meaningful achievements and countless reasons to be grateful.
 
 Wishing you a beautiful 2027.`,
+          `This is a little message of appreciation.
+
+Thank you for being someone worth appreciating. Your kindness and goodness do not go unnoticed.
+
+May this year bring you beautiful opportunities, meaningful achievements and countless reasons to be grateful.
+
+Wishing you a beautiful 2027.`,
+          `
+As we step into 2027, I want to sincerely thank God for you and for the blessing of being part of Pentecostal Redeeming Ministries (PRM), Kakamega Headquarters.
+
+When I received the invitation to attend the revival in November 2025, little did I know that I was being introduced to a place that would eventually become a spiritual home. Since then, my journey at PRM has been a blessing in ways I cannot fully put into words.
+
+Reverend, thank you for your spiritual leadership, guidance, wisdom, prayers and encouragement. You have personally been a blessing to me in so many ways, and I genuinely appreciate the impact you have had on my life. I do not take your kindness, dedication and investment in people's lives for granted.
+
+As we begin this new year, my prayer is that God continues to strengthen you, grant you greater wisdom, renew your strength and bless you abundantly. May He watch over you and your family, and continue to use you mightily in His vineyard.
+
+I also pray for PRM, the entire leadership and congregation. May God continue to grow the ministry, strengthen the fellowship, transform lives and make it a channel of hope and blessing to many more people.
+
+Thank you for being a blessing, Reverend. I am truly grateful to God for bringing me into this family.
+
+Wishing you, your family and the entire PRM fraternity a blessed, fruitful and victorious 2027.`,
+
+          `Happy New Year, Madam 🎉
+
+As we step into 2027, I would like to sincerely express my gratitude for your guidance, support and the opportunities you have given me throughout 2026.
+
+I truly appreciate your leadership and the opportunity to work under your supervision. Being part of the team has given me valuable experiences, important lessons and opportunities to learn and grow, both professionally and personally.
+
+Thank you for your patience, encouragement and for creating room for me to learn and gain experience. I do not take your support or any of the opportunities extended to me for granted. I am genuinely grateful for your contribution to my growth and development.
+
+As we begin this new year, I wish you good health, happiness, greater success and fulfilment in all your endeavours. May God bless you and your family abundantly, grant you wisdom and strength, and make 2027 a year of favour, new opportunities and remarkable achievements.
+
+Thank you once again, Madam, for being part of my growth journey.
+
+Wishing you and your family a blessed, peaceful and prosperous 2027.`,
+          `Happy New Year 🎉🥳
+
+As we step into 2027, I just want to appreciate you for your kindness, support and the positive interactions we've shared throughout the year. It's been a pleasure working with you, and I'm grateful for the experience.
+
+May 2027 bring you happiness, good health, success and countless blessings. May God guide your steps and grant you and your family a wonderful year ahead.
+
+Wishing you a blessed and prosperous New Year.`,
         ],
 
         general: [
